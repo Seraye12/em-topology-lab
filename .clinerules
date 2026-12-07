@@ -27,3 +27,5 @@
   - Rendered diagnostic plots (using the headless Matplotlib `Agg` backend) are saved under `figures/` without blocking CLI execution.
   - Analytical derivations, verified conservation residuals, and quantitative findings are documented in `docs/LAB_NOTEBOOK.md`.
 - Keep physics kernels as pure, importable functions separated from plotting and `main()` CLI execution so modules can be tested and composed cleanly.
+
+- Always use repository-relative paths (e.g., src/..., docs/...) and never write absolute local machine paths.
