@@ -2,20 +2,22 @@ cff-version: 1.2.0
 type: software
 message: "If you use this software, symbolic verification suites, or numerical benchmarks, please cite it using the metadata below."
 title: "em-topology-lab: Symbolic and 3D Yee FDTD Exploration of Electromagnetic Torus Knots, Photonic Time-Crystal Slabs, and Quantum Sensor Coupling"
-version: "1.3.0"
+version: "1.4.0"
 date-released: "2026-12-07"
 license: MIT
 # Replace the placeholder creator entry below with personal name / ORCID before public Zenodo release if desired.
 authors:
   - name: "Seraye12"
 abstract: >-
-  A verified computational physics laboratory of eleven Python modules combining
+  A verified computational physics laboratory of fourteen Python modules combining
   exact-zero SymPy symbolic proofs with programmatic numerical conservation and
   benchmark suites. Covers closed-form radiation-gauge (1,1) Ranada hopfions and
   higher-order (p,q) Bateman-Ranada torus knots, 3D staggered Yee and causal
   Drude-Lorentz ADE FDTD evolution in uniform and finite-thickness Photonic Time
   Crystal (PTC) slabs, super-light-line alternating N-vortex toroidal anapole
-  rings with 3-level O(dx^2) Richardson grid-convergence audits, nonlinear
+  rings, symmetry-preserving concentric radial Bragg anapole cavities with
+  3-level O(dx^2) Richardson continuum convergence audits, causal nonlinear
+  parametric saturation and Taylor-Beltrami helical self-organization, nonlinear
   superconducting tunnel-junction quadrupole A-modulation, layered gravitational-wave
   mirror SU(1,1) transfer matrices, 3-qubit Quantum Energy Teleportation (QET) and
   storage, and ACRSA charge-transfer triplet spin-electric quantum sensing of

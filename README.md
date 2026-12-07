@@ -10,17 +10,38 @@
 
 ## Overview
 
-`em-topology-lab` is a self-contained computational physics laboratory of eleven standalone, importable Python modules organized into two research tracks—**Electromagnetic Topology & Photonic Time Crystals** (`src/topology_ptc/`) and **Quantum Sensing, Superconducting Junctions & Gravity/QET** (`src/quantum_sensing/`).
+`em-topology-lab` is a self-contained computational physics laboratory of fourteen standalone, importable Python modules organized into two research tracks—**Electromagnetic Topology & Photonic Time Crystals** (`src/topology_ptc/`) and **Quantum Sensing, Superconducting Junctions & Gravity/QET** (`src/quantum_sensing/`).
 
 Every module enforces a strict two-tier verification discipline (documented in `.clinerules` and [`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)):
 1. **Symbolic verification in SymPy**: Every analytical derivation, vector-calculus identity, gauge relation, ODE/PDE reduction, transfer-matrix identity, and quantum operator commutator is reduced symbolically to exact `0` residuals.
 2. **Numerical conservation & benchmark audits**: Every CLI entry point runs an explicit conservation/invariant verification suite (exact discrete $\nabla_h\cdot\mathbf{B} = 0$, radiation-gauge tracking $\mathbf{B} = \nabla_h\times\mathbf{A}$, quadrature invariants, density-matrix physicality, unitarity, and published literature benchmark tables), prints a structured `PASS`/`FAIL` summary, and exits non-zero if any check fails.
 
-Full mathematical derivations, audited paper typo/constant corrections, and quantitative findings across Entries #1–#10 are recorded in **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)**.
+Full mathematical derivations, audited paper typo/constant corrections, and quantitative findings across Entries #1–#12 are recorded in **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)**.
+
+---
+
+## `v1.4.0` Capstone Headline Results
+
+| Milestone | Module(s) | Key Continuum / Saturated Quantitative Result | Verified Residual |
+|---|---|---|---|
+| **Baseline $(2,3)$ Trefoil Open PTC Slab** | `torus_knot_causal_ptc.py`, `anapole_grid_convergence.py` | Continuum gain threshold $m_{\mathrm{crit}}^{\mathrm{trefoil}} = 0.3399$ ($\gamma/\omega_0 = 0.02$, vs. bulk Floquet floor $m_{\mathrm{bulk}} = 0.0583$) | 6/6 SymPy `0`; PEC $\|\Delta U/U_0\| = 2.95\times 10^{-16}$ |
+| **Super-Light-Line Toroidal Anapole (`N12_R200`)** | `anapole_vortex_ring_ptc.py`, `anapole_grid_convergence.py` | $10.4\times$ axial leakage suppression ($\Phi_z/U_0: 0.6338 \to 0.0610$); continuum $m_{\mathrm{crit}} = 0.1705$ (**$-49.8\%$** vs. trefoil) | 10/10 SymPy `0`; parity `0.00e+00`; $\max\|\nabla_h\cdot\mathbf{B}\| \le 1.2\times 10^{-13}$ |
+| **Concentric Radial Bragg Cavity (`d55_G065`)** | `anapole_radial_bragg.py`, `anapole_radial_bragg_convergence.py` | $\partial_\phi\varepsilon = 0$ DBR ($G_r = 6.5\,L_0^{-1}, \delta_{\mathrm{DBR}} = 0.55$): **$-19.2\%$ continuum lateral leakage**, $\Delta m_{\mathrm{crit}}(\Delta x\to 0) = +0.0102$ ($m_{\mathrm{crit}}: 0.1707 \to \mathbf{0.1605}$, **$52.8\%$ cumulative reduction** vs. trefoil) | 11/11 SymPy `0`; parity `0.00e+00`; $\max\|\nabla_h\cdot\mathbf{B}\| = 1.2\times 10^{-14}$, $\max\|\nabla_h^*\cdot\mathbf{D}\| = 2.5\times 10^{-14}$ |
+| **Causal Nonlinear Saturation & Beltrami Relaxation** | `anapole_nonlinear_saturation.py` | Over $T = 50.0\,L_0/c$: Model A **$37\times$ amplitude clamping**; `dbr_modA_m24` **$98.62\%$ mode-locked steady state**; Model B Kerr/Duffing **Taylor–Beltrami relaxation to $\mathcal{B}_{\mathrm{align}} = 0.809$** | 4/4 SymPy `0`; parity `0.00e+00`; exact discrete Poynting balance **$6.32\times 10^{-16}$** |
 
 ---
 
 ## Visual Highlights
+
+### Concentric Radial Bragg Cavity, 3-Level Continuum Convergence & Nonlinear Helical Self-Organization (`v1.4.0`)
+
+![Concentric Radial Bragg Anapole Cavity](figures/anapole_radial_bragg.png)
+
+![Radial Bragg 3-Level Continuum Convergence](figures/anapole_radial_bragg_convergence.png)
+
+![Causal Nonlinear Saturation and Helical Self-Organization](figures/anapole_nonlinear_saturation.png)
+
+*Capstone Stage 1B & Stage 2 studies (`src/topology_ptc/anapole_radial_bragg.py`, `src/topology_ptc/anapole_radial_bragg_convergence.py`, `src/topology_ptc/anapole_nonlinear_saturation.py`). Etching an azimuthally invariant ($\partial_\phi\varepsilon = 0$) concentric radial DBR (`d55_G065`, $\delta_{\mathrm{DBR}} = 0.55, G_r = 6.5\,L_0^{-1}$) around `N12_R200` cuts continuum lateral radiative leakage by **$-19.2\%$** and lowers the $64^3 \to 96^3 \to 128^3$ Richardson-extrapolated threshold from $0.1707 \to \mathbf{0.1605}$ ($\Delta m_{\mathrm{crit}} = +0.0102$, **$52.8\%$ cumulative reduction** below continuum trefoil `0.3399`). Above threshold over $T = 50.0\,L_0/c$, causal pump depletion (Model A) delivers **$37\times$ amplitude clamping** with exact **$6.32\times 10^{-16}$** Poynting power balance and locks `dbr_modA_m24` into a **$98.62\%$** $M=6$ steady state, while Kerr/Duffing polariton detuning (Model B) drives Woltjer–Taylor force-free relaxation to **$\mathcal{B}_{\mathrm{align}} = 0.809$**.*
 
 ### Super-Light-Line Toroidal Anapole Vortex Rings & 3-Level Grid-Convergence Audit (`v1.3.0`)
 
@@ -46,7 +67,7 @@ Full mathematical derivations, audited paper typo/constant corrections, and quan
 
 ## Research Tracks & Verified Modules
 
-See **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)** for full analytical derivations, SymPy proofs, and quantitative tables for all ten entries.
+See **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)** for full analytical derivations, SymPy proofs, and quantitative tables for all twelve entries.
 
 ### Track 1: Electromagnetic Topology & Photonic Time Crystals (`src/topology_ptc/`)
 
@@ -59,6 +80,9 @@ See **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)** for full analytical deriv
 | [#9](docs/LAB_NOTEBOOK.md#entry-9-causal-dispersive-drude-lorentz-ptc-slab-for-a-trefoil-torus-knot) | [`torus_knot_causal_ptc.py`](src/topology_ptc/torus_knot_causal_ptc.py) | 3D Yee–ADE FDTD ($64^3$, 250 steps) of a $(2,3)$ trefoil knot in a causal dispersive & damped Drude–Lorentz PTC slab vs. instantaneous $\varepsilon(t)$ & $4\times 4$ Floquet map | 6/6 SymPy `0`; static PEC $\|\Delta U_{\mathrm{tot}}/U_0\| = 2.95\times 10^{-16}$; $\max\|\nabla_h\cdot\mathbf{B}\| = 8.17\times 10^{-13}$; finite-slab gain threshold $m \ge 0.31$ at $\gamma/\omega_0 = 0.02$ | `python src/topology_ptc/torus_knot_causal_ptc.py` |
 | [#10](docs/LAB_NOTEBOOK.md#entry-10-super-light-line-toroidal-anapole-vortex-rings-and-3-level-grid-convergence-audit) | [`anapole_vortex_ring_ptc.py`](src/topology_ptc/anapole_vortex_ring_ptc.py) | 5-config ($64^3$, 250 steps) super-light-line alternating $N$-vortex toroidal anapole sweep ($k_\phi = M/R_0$ vs. $k_{\mathrm{vac}} = 2.50\,L_0^{-1}$) in open causal Drude–Lorentz PTC slab | 4/4 SymPy `0`; $\max\|\nabla_h\cdot\mathbf{B}\| = 3.6\times 10^{-14}$; $10.4\times$ axial leakage suppression ($\Phi_z/U_0: 0.6338 \to 0.0610$); $50.0\%$ raw $m_{\mathrm{crit}}$ reduction ($0.31 \to 0.155$) | `python src/topology_ptc/anapole_vortex_ring_ptc.py` |
 | [#10](docs/LAB_NOTEBOOK.md#entry-10-super-light-line-toroidal-anapole-vortex-rings-and-3-level-grid-convergence-audit) | [`anapole_grid_convergence.py`](src/topology_ptc/anapole_grid_convergence.py) | 3-level ($64^3, 96^3, 128^3$) $\mathcal{O}(\Delta x^2)$ Richardson grid-convergence audit ($L=12.8\,L_0, S=0.40, T=20.0\,L_0/c$) comparing `N12_R200` anapole vs. $(2,3)$ trefoil | 6/6 SymPy `0`; $\max\|\nabla_h\cdot\mathbf{B}\| = 1.2\times 10^{-13}$; $p_{\mathrm{obs}} \approx 2.0$; continuum $m_{\mathrm{crit}}^{\mathrm{trefoil}} = 0.3399$ vs. $m_{\mathrm{crit}}^{\mathrm{N12\_R200}} = 0.1705$ ($\Delta m_{\mathrm{crit}} = 0.1693$, **$-49.8\%$**) | `python src/topology_ptc/anapole_grid_convergence.py` |
+| [#11](docs/LAB_NOTEBOOK.md#entry-11-concentric-radial-bragg-anapole-cavity-and-3-level-continuum-convergence) | [`anapole_radial_bragg.py`](src/topology_ptc/anapole_radial_bragg.py) | Symmetry-preserving ($\partial_\phi\varepsilon = 0$) concentric radial Bragg cavity two-stage pitch & contrast sweep ($64^3$, 250 steps) around `N12_R200` | 3/3 SymPy `0`; parity `0.00e+00`; $\max\|\nabla_h\cdot\mathbf{B}\| = 5.1\times 10^{-15}$; `d55_G065` ($G_r=6.5$) cuts $64^3$ lateral leakage $-22.3\%$ ($m_{\mathrm{crit}}: 0.1572 \to 0.1403$) | `python src/topology_ptc/anapole_radial_bragg.py` |
+| [#11](docs/LAB_NOTEBOOK.md#entry-11-concentric-radial-bragg-anapole-cavity-and-3-level-continuum-convergence) | [`anapole_radial_bragg_convergence.py`](src/topology_ptc/anapole_radial_bragg_convergence.py) | 3-level ($64^3, 96^3, 128^3$) $\mathcal{O}(\Delta x^2)$ continuum convergence audit comparing unpatterned `N12_R200` vs. radial DBR `d55_G065` at exact $T=20.0\,L_0/c$ | 8/8 SymPy `0`; $\max\|\nabla_h\cdot\mathbf{B}\| = 1.2\times 10^{-14}$; $-19.2\%$ continuum lateral leakage; $\Delta m_{\mathrm{crit}}(\Delta x\to 0) = +0.0102$ ($0.1707 \to 0.1605$, **$-52.8\%$** vs. trefoil) | `python src/topology_ptc/anapole_radial_bragg_convergence.py` |
+| [#12](docs/LAB_NOTEBOOK.md#entry-12-causal-nonlinear-saturation-and-helical-self-organization-of-the-super-light-line-anapole) | [`anapole_nonlinear_saturation.py`](src/topology_ptc/anapole_nonlinear_saturation.py) | Causal nonlinear ADE saturation (Model A pump depletion & Model B Kerr/Duffing detuning) & helical self-organization of `N12_R200` over $T = 50.0\,L_0/c$ ($64^3$, 625 steps) | 4/4 SymPy `0`; parity `0.00e+00`; Poynting err $6.32\times 10^{-16}$; Model A $37\times$ clamping; `dbr_modA_m24` $98.62\%$ mode-locked; Model B $\mathcal{B}_{\mathrm{align}} = 0.809$ | `python src/topology_ptc/anapole_nonlinear_saturation.py` |
 
 ### Track 2: Quantum Sensing, Superconducting Junctions & Gravity/QET (`src/quantum_sensing/`)
 
@@ -76,24 +100,27 @@ See **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)** for full analytical deriv
 ```text
 em-topology-lab/
 ├── src/
-│   ├── topology_ptc/                   # Track 1: Electromagnetic field topology & PTC FDTD
-│   │   ├── hopfion_potentials.py       # (1,1) hopfion & (p,q) torus-knot radiation-gauge potentials
-│   │   ├── hopfion_fdtd.py             # 3D Yee FDTD hopfion in vacuum & uniform PTC
-│   │   ├── ptc_slab_experiment.py      # Uniform PTC vs. finite-thickness PTC slabs
-│   │   ├── torus_knot_ptc.py           # (2,3) trefoil knot vs. (1,1) hopfion in PTC slabs
-│   │   ├── torus_knot_causal_ptc.py    # (2,3) trefoil knot in a causal Drude-Lorentz ADE PTC slab
-│   │   ├── anapole_vortex_ring_ptc.py  # Super-light-line alternating N-vortex toroidal anapole sweep
-│   │   └── anapole_grid_convergence.py # 3-level (64^3, 96^3, 128^3) O(dx^2) Richardson convergence audit
-│   └── quantum_sensing/                # Track 2: Quantum sensing, superconducting junctions & QET
-│       ├── qet_storage_sim.py          # 3-qubit Quantum Energy Teleportation & storage
-│       ├── josephson_quadrupole.py     # Superconducting tunnel junction & quadrupole A-modulation
-│       ├── gw_layered_mirror.py        # Layered Al-Ir GW mirror & emitter-deflector scaling
-│       └── acrsa_sec_sim.py            # ACRSA triplet spin-electric coupling & hopfion sensing
+│   ├── topology_ptc/                           # Track 1: Electromagnetic field topology & PTC FDTD
+│   │   ├── hopfion_potentials.py               # (1,1) hopfion & (p,q) torus-knot radiation-gauge potentials
+│   │   ├── hopfion_fdtd.py                     # 3D Yee FDTD hopfion in vacuum & uniform PTC
+│   │   ├── ptc_slab_experiment.py              # Uniform PTC vs. finite-thickness PTC slabs
+│   │   ├── torus_knot_ptc.py                   # (2,3) trefoil knot vs. (1,1) hopfion in PTC slabs
+│   │   ├── torus_knot_causal_ptc.py            # (2,3) trefoil knot in a causal Drude-Lorentz ADE PTC slab
+│   │   ├── anapole_vortex_ring_ptc.py          # Super-light-line alternating N-vortex toroidal anapole sweep
+│   │   ├── anapole_grid_convergence.py         # 3-level (64^3, 96^3, 128^3) O(dx^2) Richardson convergence audit
+│   │   ├── anapole_radial_bragg.py             # Symmetry-preserving concentric radial Bragg anapole cavity sweep
+│   │   ├── anapole_radial_bragg_convergence.py # 3-level (64^3, 96^3, 128^3) radial Bragg continuum convergence
+│   │   └── anapole_nonlinear_saturation.py     # Causal nonlinear saturation & Taylor-Beltrami self-organization
+│   └── quantum_sensing/                        # Track 2: Quantum sensing, superconducting junctions & QET
+│       ├── qet_storage_sim.py                  # 3-qubit Quantum Energy Teleportation & storage
+│       ├── josephson_quadrupole.py             # Superconducting tunnel junction & quadrupole A-modulation
+│       ├── gw_layered_mirror.py                # Layered Al-Ir GW mirror & emitter-deflector scaling
+│       └── acrsa_sec_sim.py                    # ACRSA triplet spin-electric coupling & hopfion sensing
 ├── docs/
-│   └── LAB_NOTEBOOK.md                 # Full derivations, audited paper corrections & verification logs
-├── figures/                            # Headless Matplotlib (Agg) output PNGs for all 11 modules
-├── papers/                             # Local reference directory (third-party PDFs excluded via .gitignore)
-├── pyproject.toml                      # PEP 621 package metadata (v1.3.0)
+│   └── LAB_NOTEBOOK.md                         # Full derivations, audited paper corrections & verification logs
+├── figures/                                    # Headless Matplotlib (Agg) output PNGs for all 14 modules
+├── papers/                                     # Local reference directory (third-party PDFs excluded via .gitignore)
+├── pyproject.toml                              # PEP 621 package metadata (v1.4.0)
 ├── requirements.txt                    # Exact pinned dependencies from Python 3.12.10 .venv
 ├── .zenodo.json                        # Zenodo software archive metadata
 ├── CITATION.cff                        # Citation File Format (CFF 1.2.0) metadata
@@ -126,6 +153,9 @@ python src/topology_ptc/torus_knot_ptc.py
 python src/topology_ptc/torus_knot_causal_ptc.py
 python src/topology_ptc/anapole_vortex_ring_ptc.py
 python src/topology_ptc/anapole_grid_convergence.py   # Full 64^3/96^3/128^3 audit (~30 min); use --levels 64 for fast check
+python src/topology_ptc/anapole_radial_bragg.py
+python src/topology_ptc/anapole_radial_bragg_convergence.py   # Full 64^3/96^3/128^3 audit; use --levels 64 for fast check
+python src/topology_ptc/anapole_nonlinear_saturation.py
 
 # Track 2: Quantum Sensing, Superconducting Junctions & Gravity/QET
 python src/quantum_sensing/qet_storage_sim.py
@@ -145,9 +175,12 @@ python src/topology_ptc/torus_knot_ptc.py --grid 32 --steps 60 --serial
 python src/topology_ptc/torus_knot_causal_ptc.py --grid 32 --steps 80 --serial
 python src/topology_ptc/anapole_vortex_ring_ptc.py --n-cells 32 --n-steps 80 --no-parallel
 python src/topology_ptc/anapole_grid_convergence.py --levels 64
+python src/topology_ptc/anapole_radial_bragg.py --n-cells 64 --n-steps 60
+python src/topology_ptc/anapole_radial_bragg_convergence.py --levels 64
+python src/topology_ptc/anapole_nonlinear_saturation.py --n-cells 32 --n-steps 100 --no-parallel
 ```
 
-### 4. Run the full 11-module verification suite (PowerShell)
+### 4. Run the full 14-module verification suite (PowerShell)
 
 ```powershell
 $scripts = @(
@@ -158,6 +191,9 @@ $scripts = @(
     @('src/topology_ptc/torus_knot_causal_ptc.py'),
     @('src/topology_ptc/anapole_vortex_ring_ptc.py'),
     @('src/topology_ptc/anapole_grid_convergence.py', '--levels', '64'),
+    @('src/topology_ptc/anapole_radial_bragg.py'),
+    @('src/topology_ptc/anapole_radial_bragg_convergence.py', '--levels', '64'),
+    @('src/topology_ptc/anapole_nonlinear_saturation.py'),
     @('src/quantum_sensing/qet_storage_sim.py'),
     @('src/quantum_sensing/josephson_quadrupole.py'),
     @('src/quantum_sensing/gw_layered_mirror.py'),
@@ -168,7 +204,7 @@ foreach ($cmd in $scripts) {
     & '.\.venv\Scripts\python.exe' @cmd
     if ($LASTEXITCODE -ne 0) { throw "Verification FAILED in $($cmd[0]) (exit code $LASTEXITCODE)" }
 }
-Write-Host "`nAll 11 verification suites completed with exit code 0." -ForegroundColor Green
+Write-Host "`nAll 14 verification suites completed with exit code 0." -ForegroundColor Green
 ```
 
 
@@ -230,6 +266,9 @@ Third-party PDFs are **not redistributed** in this public repository (excluded v
 - **A. E. Miroshnichenko et al. (2015)**, *Nonradiating anapole modes in dielectric nanoparticles*, Nat. Commun. **6**, 8069. DOI: [`10.1038/ncomms9069`](https://doi.org/10.1038/ncomms9069)
 - **N. Papasimakis, V. A. Fedotov, V. Savinov, T. A. Raybould & N. I. Zheludev (2016)**, *Electromagnetic toroidal excitations in matter and free space*, Nat. Mater. **15**, 263–271. DOI: [`10.1038/nmat4563`](https://doi.org/10.1038/nmat4563)
 - **L. F. Richardson (1911)**, *The approximate arithmetical solution by finite differences of physical problems involving differential equations*, Phil. Trans. R. Soc. Lond. A **210**, 307–357. DOI: [`10.1098/rsta.1911.0009`](https://doi.org/10.1098/rsta.1911.0009)
+- **J. Scheuer & A. Yariv (2003)**, *Annular Bragg defect mode resonators*, IEEE J. Quantum Electron. **39**, 1555–1562. DOI: [`10.1109/JQE.2003.819548`](https://doi.org/10.1109/JQE.2003.819548)
+- **L. Woltjer (1958)**, *A theorem on force-free magnetic fields*, Proc. Natl. Acad. Sci. USA **44**, 489–491. DOI: [`10.1073/pnas.44.6.489`](https://doi.org/10.1073/pnas.44.6.489)
+- **J. B. Taylor (1974; 1986)**, *Relaxation of toroidal plasma and generation of reverse magnetic fields*, Phys. Rev. Lett. **33**, 1139–1141; *Relaxation and magnetic reconnection in plasmas*, Rev. Mod. Phys. **58**, 741–763. DOI: [`10.1103/PhysRevLett.33.1139`](https://doi.org/10.1103/PhysRevLett.33.1139) | [`10.1103/RevModPhys.58.741`](https://doi.org/10.1103/RevModPhys.58.741)
 
 ---
 
