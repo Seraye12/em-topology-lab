@@ -383,7 +383,7 @@ def main() -> None:
     for k, v in cons.items():
         print(f"    PASS  {k:<28s} = {v:.3e}")
 
-    fig_path = Path(__file__).resolve().parent / "figures" / "qet_storage_sim.png"
+    fig_path = Path(__file__).resolve().parents[2] / "figures" / "qet_storage_sim.png"
     plot_qet_energy_transfer(res, cons, fig_path)
     print(f"\n[5] Plot saved: {fig_path}")
     print("=" * 76)

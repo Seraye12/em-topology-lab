@@ -50,9 +50,14 @@ import numpy as np
 from scipy.ndimage import label as ndimage_label
 import sympy as sp
 
-import hopfion_fdtd as hf
-import hopfion_potentials as hp
-import ptc_slab_experiment as pse
+try:
+    from . import hopfion_fdtd as hf
+    from . import hopfion_potentials as hp
+    from . import ptc_slab_experiment as pse
+except ImportError:
+    import hopfion_fdtd as hf
+    import hopfion_potentials as hp
+    import ptc_slab_experiment as pse
 
 
 # =============================================================================
@@ -1082,7 +1087,7 @@ def main(argv: list[str] | None = None) -> int:
     for label, ok, detail in verif["checks"]:
         print(f"    [{'PASS' if ok else 'FAIL'}] {label:<54s} | {detail}")
 
-    fig_path = Path(__file__).resolve().parent / "figures" / "torus_knot_ptc.png"
+    fig_path = Path(__file__).resolve().parents[2] / "figures" / "torus_knot_ptc.png"
     plot_torus_knot_ptc(exp, verif, fig_path)
     print(f"\n[5] 4-panel comparison figure saved: {fig_path}")
     print("=" * 102)

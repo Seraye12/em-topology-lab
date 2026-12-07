@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import sys
 from typing import Callable
 
 import matplotlib
@@ -28,7 +29,10 @@ from scipy.integrate import cumulative_trapezoid, quad, solve_ivp
 from scipy.signal import hilbert
 import sympy as sp
 
-from hopfion_potentials import evaluate_fields as evaluate_hopfion_fields
+_SRC_DIR = str(Path(__file__).resolve().parents[1])
+if _SRC_DIR not in sys.path:
+    sys.path.insert(0, _SRC_DIR)
+from topology_ptc.hopfion_potentials import evaluate_fields as evaluate_hopfion_fields
 
 E_CHARGE = 1.602176634e-19
 HBAR = 1.054571817e-34
@@ -479,7 +483,7 @@ def main() -> None:
     print(f"    PASS  hopfion envelope modulation    = {hopf_depth:.4f} (peak-to-trough)")
     print(f"    INFO  Josephson constant K_J = 2e/h  = {K_JOSEPHSON * 1e-12:.6f} THz/V")
 
-    fig_path = Path(__file__).resolve().parent / "figures" / "josephson_quadrupole.png"
+    fig_path = Path(__file__).resolve().parents[2] / "figures" / "josephson_quadrupole.png"
     plot_josephson_quadrupole(sol_single, quad_sin, cons, fig_path)
     print(f"\n[4] Plot saved: {fig_path}")
     print("=" * 76)

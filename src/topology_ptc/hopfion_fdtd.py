@@ -57,7 +57,10 @@ import numpy as np
 from scipy.integrate import solve_ivp
 import sympy as sp
 
-from hopfion_potentials import evaluate_fields
+try:
+    from .hopfion_potentials import evaluate_fields
+except ImportError:
+    from hopfion_potentials import evaluate_fields
 
 
 # =============================================================================
@@ -1176,7 +1179,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"\n    PTC late-time topological ratio H_m/U: mean={verif['ptc_ratio_late_mean']:.4f}, "
           f"range=[{r_min:.4f}, {r_max:.4f}] (vacuum=0.5000, 1/k_peak={1.0/floquet['k_peak']:.4f})")
 
-    fig_path = Path(__file__).resolve().parent / "figures" / "hopfion_fdtd.png"
+    fig_path = Path(__file__).resolve().parents[2] / "figures" / "hopfion_fdtd.png"
     plot_fdtd_results(res_vac, res_static, res_ptc, floquet, verif, fig_path)
     print(f"\n[5] 3-panel figure saved: {fig_path}")
     print("=" * 80)

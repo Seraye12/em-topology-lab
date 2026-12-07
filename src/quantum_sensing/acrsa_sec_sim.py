@@ -59,7 +59,10 @@ import numpy as np
 from scipy.linalg import eigh, expm
 import sympy as sp
 
-import hopfion_potentials as hp
+_SRC_DIR = str(Path(__file__).resolve().parents[1])
+if _SRC_DIR not in sys.path:
+    sys.path.insert(0, _SRC_DIR)
+from topology_ptc import hopfion_potentials as hp
 
 # Exact CODATA 2018 SI physical constants
 H_PLANCK: float = 6.62607015e-34       # J s
@@ -1024,7 +1027,7 @@ def main() -> None:
         status = "PASS" if passed else "FAIL"
         print(f"    {status}  {name}: {detail}")
 
-    fig_path = Path(__file__).resolve().parent / "figures" / "acrsa_sec_sim.png"
+    fig_path = Path(__file__).resolve().parents[2] / "figures" / "acrsa_sec_sim.png"
     plot_acrsa_sec_results(sec, hopf_arr, edfs, params, fig_path)
     print(f"\n[6] Figure saved: {fig_path}")
     print("=" * 78)

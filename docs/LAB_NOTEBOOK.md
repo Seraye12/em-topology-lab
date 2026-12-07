@@ -3,22 +3,24 @@
 **Environment**: `.venv\Scripts\python.exe` (NumPy, SciPy, SymPy, mpmath, Matplotlib `Agg`)  
 **Verification Standard**: Every analytical identity is symbolically verified in SymPy (exact `0` residual) and cross-checked numerically with explicit programmatic conservation suites per `.clinerules`.
 
-## Workspace Verification Index
+## Notebook Index & Key Quantitative Findings
 
-| # | Module | Domain / Reference | Symbolic Checks | Key Max Residual | Output Figure | Status |
-|---|---|---|---|---|---|---|
-| 1 | `hopfion_potentials.py` | 3D Rañada $(1,1)$ Hopfion (Radiation Gauge) | 6 / 6 exact `0` | $\|H_m - \pi^2\| = 2.13\times 10^{-14}$ | `figures/hopfion_potentials.png` | **PASS** |
-| 2 | `josephson_quadrupole.py` | Superconducting Junction & $\mathbf{A}$-Modulation (arXiv:2307.00503v2) | 6 / 6 exact `0` | $\|\rho_1+\rho_2-2\rho_0\| = 1.33\times 10^{-15}$ | `figures/josephson_quadrupole.png` | **PASS** |
-| 3 | `qet_storage_sim.py` | 3-Qubit QET & Energy Storage (arXiv:2409.03973v1) | 4 / 4 exact `0` | Table I 3-d.p. err `0.000`, $\|\Delta E_{\mathrm{pulse}}\| = 8.88\times 10^{-16}$ | `figures/qet_storage_sim.png` | **PASS** |
-| 4 | `gw_layered_mirror.py` | Layered Al–Ir GW Mirror & Emitter-Deflector (arXiv:2502.01687v2) | 11 / 11 exact `0` | SU(1,1) flux err $2.22\times 10^{-14}$ ($8.25\times 10^{-122}$ hp) | `figures/gw_layered_mirror.png` | **PASS** |
-| 5 | `acrsa_sec_sim.py` | ACRSA Triplet SEC & Hopfion Sensor Array (arXiv:2506.19640v2) | 8 / 8 exact `0` | $\mathrm{Tr}\,\rho$ err $2.2\times 10^{-16}$, $\|Q_{\mathrm{PMMA}}\| = 1.03\times 10^{-14}$ | `figures/acrsa_sec_sim.png` | **PASS** |
-| 6 | `hopfion_fdtd.py` | 3D Yee FDTD Hopfion in Vacuum & Uniform PTC ($64^3$, 200 steps) | 6 / 6 exact `0` | $\|\Delta\nabla_h\cdot\mathbf{B}\| = 3.78\times 10^{-14}$ | `figures/hopfion_fdtd.png` | **PASS** |
-| 7 | `ptc_slab_experiment.py` | Uniform PTC vs. Finite PTC Slabs ($z_{\mathrm{slab}} \in \{1.0, 2.0, 3.5\}\,L_0$) | 5 / 5 exact `0` | $\|\Delta\nabla_h\cdot\mathbf{B}\| = 4.75\times 10^{-14}$ | `figures/hopfion_ptc_slab_comparison.png` | **PASS** |
-| 8 | `torus_knot_ptc.py` | Higher-Order $(2,3)$ Trefoil vs. $(1,1)$ Hopfion in PTC Slabs ($64^3$, 200 steps) | 10 / 10 exact `0` | $\|\Delta\nabla_h\cdot\mathbf{B}\| = 3.4\times 10^{-14}$, $\mathrm{Lk}(2,3)=+6.00105$ | `figures/torus_knot_ptc.png` | **PASS** |
+| Entry | Physical System | Key Discovery | Conservation Residual |
+|---|---|---|---|
+| [Entry #1](#entry-1-hopfion-radiation-gauge-potentials) | 3D Rañada $(1,1)$ electromagnetic hopfion (`src/topology_ptc/hopfion_potentials.py`) | Closed-form radiation-gauge potential with $r \to 0$ Taylor continuation reproduces $U = 2\pi^2$, $H_m = H_e = \pi^2$, $\|H_m\|/U = 1/2$ to 14 digits | 6/6 SymPy `0`; $\|H_m - \pi^2\| = 2.13\times 10^{-14}$ |
+| [Entry #2](#entry-2-josephson-quadrupole-vector-potential-modulation) | Nonlinear superconducting tunnel junction & quadrupole $\mathbf{A}$-sensor (`src/quantum_sensing/josephson_quadrupole.py`) | Hopfion vector-potential line integral produces near-full-contrast ($1.8849/2$) Eq. (24) envelope modulation ($r = 0.99977$); corrects Eq. (22) prefactor ($68/15$) & SI constant ($1.320\times 10^{76}$) | 6/6 SymPy `0`; $\|\rho_1+\rho_2-2\rho_0\| = 1.33\times 10^{-15}$ |
+| [Entry #3](#entry-3-three-qubit-qet-and-energy-storage) | 3-qubit enhanced QET & energy storage (`src/quantum_sensing/qet_storage_sim.py`) | Extracts $\Delta(E_V+E_B) = -0.295444$ from SLP quasi-vacuum and stores $+0.295444$ in $C$ (37.4% of Alice's cost), matching all 11 Table I entries to 3 d.p. | 4/4 SymPy `0`; $\|\Delta E_{\mathrm{pulse}}\| = 8.88\times 10^{-16}$ |
+| [Entry #4](#entry-4-layered-gravitational-wave-mirror-and-emitter-deflector) | Layered Al–Ir GW mirror & emitter-deflector (`src/quantum_sensing/gw_layered_mirror.py`) | Restores missing $G$ in Eqs. (54–55) ($R_{12}=1.462\times 10^{-23}$); proves unitary $SU(1,1)$ saturation ($N \approx 2.74\times 10^{23}$ for $\|r_N\|^2=0.9987$) & Newton's 3rd law thrust balance | 11/11 SymPy `0`; $SU(1,1)$ flux err $2.22\times 10^{-14}$ ($8.25\times 10^{-122}$ hp) |
+| [Entry #5](#entry-5-acrsa-triplet-spin-electric-coupling-and-hopfion-sensing) | ACRSA charge-transfer triplet SEC & hopfion array (`src/quantum_sensing/acrsa_sec_sim.py`) | Reproduces X-band EDFS & SEC ($E_{\min}=1.24\times 10^5\ \mathrm{V/m}$); dipole alignment breaks $Q_{\mathrm{PMMA}}\equiv 0$ to unlock signed hopfion quadrature imaging ($Q \in [-0.135, +0.928]$) | 8/8 SymPy `0`; $\|\Delta\mathrm{Tr}\,\rho\| = 2.2\times 10^{-16}$, $\|Q_{\mathrm{PMMA}}\| = 1.03\times 10^{-14}$ |
+| [Entry #6](#entry-6-3d-yee-fdtd-hopfion-in-vacuum-and-uniform-ptc) | 3D Yee FDTD $(1,1)$ hopfion in vacuum & uniform PTC (`src/topology_ptc/hopfion_fdtd.py`) | Uniform PTC amplifies energy $24.75\times$ and helicity $39.50\times$ peak; late-time $\langle H_m/U\rangle = 0.3968$ matches Floquet $1/k_{\mathrm{peak}} = 0.4167$ via spectral selection | 6/6 SymPy `0`; $\|\Delta\nabla_h\cdot\mathbf{B}\| = 3.78\times 10^{-14}$ |
+| [Entry #7](#entry-7-spatial-symmetry-breaking-in-finite-ptc-slabs) | Finite-thickness PTC slabs $z_{\mathrm{slab}} \in \{1.0, 2.0, 3.5\}\,L_0$ (`src/topology_ptc/ptc_slab_experiment.py`) | Sharp slab interfaces break $P_{M,z}$ ($\Delta P_{M,z}$ up to 60.4%), peak opposite-helicity mixing at $\chi_- = 18.10\%$ ($z_{\mathrm{slab}}=2.0\,L_0$), and redirect 86.1% of leakage laterally | 5/5 SymPy `0`; $\|\Delta\nabla_h\cdot\mathbf{B}\| = 4.75\times 10^{-14}$ |
+| [Entry #8](#entry-8-trefoil-torus-knot-vs-hopfion-in-ptc-slabs) | Higher-order $(2,3)$ trefoil knot vs. $(1,1)$ hopfion in PTC slabs (`src/topology_ptc/torus_knot_ptc.py`) | Inverted $\langle H_m/U\rangle$ shift (`0.177 -> 0.313` for $(2,3)$ vs. `0.500 -> 0.397` for $(1,1)$); global helicity decouples from local topology (`Closed: 100% -> 0%` despite $f_{\mathrm{neg}}=4.3\%$) | 10/10 SymPy `0`; $\|\Delta\nabla_h\cdot\mathbf{B}\| = 3.4\times 10^{-14}$, $\mathrm{Lk}(2,3)=+6.00105$ |
 
 ---
 
-## Entry 1: `hopfion_potentials.py` — 3D Rañada $(1,1)$ Electromagnetic Hopfion in Radiation Gauge
+## Entry 1: Hopfion Radiation-Gauge Potentials
+
+**Module**: `src/topology_ptc/hopfion_potentials.py` · **Figure**: `figures/hopfion_potentials.png` · **Status**: **PASS**
 
 ### (a) Hypothesis & Physical Mechanism
 A canonical $(1,1)$ Rañada electromagnetic hopfion is a finite-energy, topologically knotted, null solution of free-space Maxwell's equations whose electric and magnetic field lines form mutually orthogonal Hopf fibrations ($S^3 \to S^2$). Constructing the solution directly from a closed-form complex radiation-gauge vector potential $\mathbf{A}_c(\mathbf{r}, t)$ ($\Phi = 0$, $\nabla\cdot\mathbf{A}_c = 0$) enables exact evaluation of both local fields ($\mathbf{E}, \mathbf{B}$) and global topological helicities ($H_m = \int \mathbf{A}\cdot\mathbf{B}\,dV$, $H_e = \int \mathbf{C}\cdot\mathbf{E}\,dV$) without numerical Poisson inversions.
@@ -32,6 +34,11 @@ A canonical $(1,1)$ Rañada electromagnetic hopfion is a finite-energy, topologi
 - **Analytical Invariants**: $H_m = H_e = \sigma\pi^2$, $U = \frac{1}{2}\int(|\mathbf{E}|^2 + |\mathbf{B}|^2)\,dV = 2\pi^2$, $|H_m|/U = 1/2$.
 
 ### (c) Symbolic & Numerical Verification Residuals
+All 6 SymPy identities reduce to exact `0`, pointwise null invariants hold to $< 10^{-15}$, and 3D quadrature reproduces $H_m = H_e = \pi^2$ and $U = 2\pi^2$ to 14 significant digits across $t \in \{0.0, 0.5, 1.0, 2.0\}$.
+
+<details>
+<summary>Raw Verification Output</summary>
+
 - **SymPy (6/6 exact `0` residuals)**: `bateman_construction`, `radiation_gauge_div_A_zero`, `E_equals_minus_dA_dt`, `B_equals_curl_A`, `maxwell_equations_free_space`, `null_knot_E_dot_B_and_E2_eq_B2`.
 - **Central Finite-Difference Audit** ($h = 10^{-6}$, $t_0 = 0.4$, including near-origin point $r \approx 0.017$):
   - $\max\|\nabla\times\mathbf{A} - \mathbf{B}\| = 1.563\times 10^{-9}$, $\max\|-\partial_t\mathbf{A} - \mathbf{E}\| = 1.793\times 10^{-10}$, $\max|\nabla\cdot\mathbf{A}| = 3.747\times 10^{-10}$.
@@ -40,13 +47,17 @@ A canonical $(1,1)$ Rañada electromagnetic hopfion is a finite-energy, topologi
   - $H_m(t) = H_e(t) = 9.869604401089$ ($\max|H_m - \pi^2| = 2.132\times 10^{-14}$, time drift $= 0.000\times 10^{0}$).
   - $U(t) = 19.739208802179$ ($\max|U - 2\pi^2| = 4.263\times 10^{-14}$), $|H_m|/U = 0.5000000$.
 
+</details>
+
 ### (d) Key Quantitative Findings & Open Questions
 - Closed-form radiation-gauge potentials reproduce all invariants to 14 significant digits across all times, including seamlessly through $r = 0$, providing an exact analytical initial-condition generator for 3D FDTD and quantum-sensor coupling.
 - **Open Question**: How do higher-order $(p, q)$ torus-knot hopfions generalize the smooth $r \to 0$ radiation-gauge time-antiderivative basis without introducing branch-cut discontinuities?
 
 ---
 
-## Entry 2: `josephson_quadrupole.py` — Nonlinear Superconducting Tunnel Junction & Quadrupole $\mathbf{A}$-Modulation
+## Entry 2: Josephson Quadrupole Vector-Potential Modulation
+
+**Module**: `src/quantum_sensing/josephson_quadrupole.py` · **Figure**: `figures/josephson_quadrupole.png` · **Status**: **PASS**
 
 ### (a) Hypothesis & Physical Mechanism
 In a biased superconducting tunnel junction modeled as a nonlinear two-level macroscopic wavefunction system (Atanasov & Saxena, arXiv:2307.00503v2), Cooper-pair charge/mass density oscillates between leads at the AC Josephson rate while conserving total condensate mass. Placing two opposing junctions in a quadrupole geometry couples their net current directly to an external open-path vector potential line integral $\Phi_A = \frac{2e}{\hbar}\int A_x\,dx$, producing a cosine envelope modulation (Eq. 24) even in regions where $\mathbf{B}$ varies or vanishes along the junction arm.
@@ -56,19 +67,26 @@ In a biased superconducting tunnel junction modeled as a nonlinear two-level mac
   $$\dot{\rho}_1 = -\dot{\rho}_2 = a\sqrt{\rho_1\rho_2}\sin\phi, \qquad \dot{\nu}_{1,2} = -\frac{K_0}{\hbar}\sqrt{\frac{\rho_{2,1}}{\rho_{1,2}}}\cos\phi \mp \frac{qV}{2\hbar}.$$
   Exact solution (Eq. 8): $\rho_{1,2}(t) = \rho_0[1 \mp \sin f(t)]$ with $\dot{f} = -a\sin\phi$, conserving $E_{\mathrm{2LS}} = \frac{qV}{2}(\rho_1 - \rho_2) + 2K_0\sqrt{\rho_1\rho_2}\cos\phi$.
 - **Quadrupole Envelope** (Eqs. 23–24): $j_R + j_L = 2j_0 \sin(\frac{\delta_R+\delta_L}{2} + \Phi_V)\cos(\frac{\delta_R-\delta_L}{2} + \Phi_A)$.
-- **Quadrupole GW Power & Corrected Paper Constants** (Eqs. 20–22, cross-verified in `gw_layered_mirror.py`):
+- **Quadrupole GW Power & Corrected Paper Constants** (Eqs. 20–22, cross-verified in `src/quantum_sensing/gw_layered_mirror.py`):
   $$P_{\mathrm{GW}} = \frac{G}{30c^5}\left\langle\left(\frac{d^3 D_{zz}}{dt^3}\right)^2\right\rangle = \frac{68}{15}\frac{Ge^4}{c^5\hbar^6} A_z^4 M^2 V^4 K_0^2 N_J^2.$$
   - **Correction 1**: Uniform phase averaging of Eq. (21) yields exact prefactor $68/15 = 4.533333\dots$ (rounded to `5` in paper Eq. 22).
   - **Correction 2**: Exact SI coupling constant is $Ge^4/(c^5\hbar^6) = 1.320343\times 10^{76}\ \mathrm{W\,m^{-4}\,kg^{-2}\,V^{-4}\,J^{-2}}$, correcting the printed exponent typo `6.5e128` in paper Eq. (22).
   - Exact Josephson constant: $K_J = 2e/h = 483.597849\ \mathrm{THz/V}$.
 
 ### (c) Symbolic & Numerical Verification Residuals
+All 6 SymPy identities reduce to exact `0`, DOP853 conserves total Cooper-pair mass to $1.332\times 10^{-15}$, and the hopfion-coupled quadrupole tracks Eq. (24) to $1.399\times 10^{-14}$.
+
+<details>
+<summary>Raw Verification Output</summary>
+
 - **SymPy (6/6 exact `0` residuals)**: `eqs_4a_4d_from_2a_2b`, `charge_mass_conservation_eq5`, `exact_oscillation_solution_eq8`, `hamiltonian_energy_invariant`, `small_parameter_oscillator_eq14`, `quadrupole_envelope_eq24`.
 - **Numerical DOP853 Audit** (`rtol=1e-12, atol=1e-14`, $\beta_V = 2.0$ single junction & $\beta_V = 12.0$ opposing quadrupole):
   - Charge/mass conservation: $\max|\rho_1 + \rho_2 - 2\rho_0| = 1.332\times 10^{-15}$ (quadrupole arms: $1.998\times 10^{-15}$); continuity $\dot{\rho}_1+\dot{\rho}_2 = 0.000\times 10^{0}$.
   - Hamiltonian invariant drift: $\max|\Delta E_{\mathrm{2LS}}| = 7.338\times 10^{-11}$; Eq. (8) analytical vs. ODE error: $6.670\times 10^{-6}$.
   - Eq. (24) trig identity residual: $2.794\times 10^{-14}$; ODE Hilbert envelope vs. $\cos\Phi_A$ correlation $r = 0.99976831$; destructive node residual amplitude $9.386\times 10^{-5}$.
-  - **Hopfion Coupling Check**: Driving $\Phi_A(t)$ with $\int_0^{1.5} A_x(x,0,0.35,t)\,dx$ from `hopfion_potentials.py` yields Eq. (24) residual $1.399\times 10^{-14}$ and peak-to-trough envelope modulation $1.8849$.
+  - **Hopfion Coupling Check**: Driving $\Phi_A(t)$ with $\int_0^{1.5} A_x(x,0,0.35,t)\,dx$ from `src/topology_ptc/hopfion_potentials.py` yields Eq. (24) residual $1.399\times 10^{-14}$ and peak-to-trough envelope modulation $1.8849$.
+
+</details>
 
 ### (d) Key Quantitative Findings & Open Questions
 - The nonlinear two-level ODE faithfully tracks the Eq. (24) cosine carrier modulation ($r = 0.9998$), showing that a passing 3D Rañada hopfion produces near-full-contrast ($1.88/2.0$) envelope modulation through its vector potential.
@@ -76,7 +94,9 @@ In a biased superconducting tunnel junction modeled as a nonlinear two-level mac
 
 ---
 
-## Entry 3: `qet_storage_sim.py` — 3-Qubit Enhanced Quantum Energy Teleportation (QET) & Storage
+## Entry 3: Three-Qubit QET and Energy Storage
+
+**Module**: `src/quantum_sensing/qet_storage_sim.py` · **Figure**: `figures/qet_storage_sim.png` · **Status**: **PASS**
 
 ### (a) Hypothesis & Physical Mechanism
 In an entangled 2-qubit ground state $|g\rangle_{AB}$ (Xie, Sajjan & Kais, arXiv:2409.03973v1), zero-point entanglement correlations make Bob's subsystem Strongly Locally Passive (SLP): no local unitary on Bob can lower $\langle H_V + H_B\rangle$. Projectively measuring Alice in the $X$-basis commutes with $H_V$ (preventing energy leakage to Bob), and communicating the 1-bit outcome allows a conditional joint rotation on Bob and an activated storage qubit $C$ to drive Bob's local energy strictly negative while storing the extracted energy in $C$ with zero net energy supplied by the conditional pulse.
@@ -89,6 +109,11 @@ In an entangled 2-qubit ground state $|g\rangle_{AB}$ (Xie, Sajjan & Kais, arXiv
 - **Paper Audit**: No typos found. Computed offsets reproduce p. 4 to 3 d.p.: $f_A = 0.789184$ (`0.789`), $f_B = 0.007892$ (`0.008`), $f_V = 0.482727$ (`0.483`), $h_C = 0.786064$ (`0.786`).
 
 ### (c) Symbolic & Numerical Verification Residuals
+All 4 SymPy operator identities reduce to exact `0`, all 11 Table I benchmark entries match to 3 d.p. (`0.000e+00`), and conditional-pulse global energy conservation holds to $|\Delta E_{\mathrm{pulse}}| = 8.882\times 10^{-16}$.
+
+<details>
+<summary>Raw Verification Output</summary>
+
 - **SymPy (4/4 exact `0` residuals)**: `ground_state_eigenstate_eq1`, `ground_state_zero_local_energies`, `alice_projector_commutes_with_HV`, `step2_step3_energy_transfer_and_conservation`.
 - **Table I & Density-Matrix Audit**:
   - Table I 3-d.p. error across all 11 entries: `0.000e+00` (Step 1: `0.000, 0.000, 0.000`; Step 2: `0.789, 0.000, 1.277`; Step 3: `0.789, -0.295, 1.572`; transfer $\pm 0.295$).
@@ -97,16 +122,20 @@ In an entangled 2-qubit ground state $|g\rangle_{AB}$ (Xie, Sajjan & Kais, arXiv
   - Strong Local Passivity (multi-start BFGS over $SU(2)_B$): $\min_{U_B}\langle H_V + H_B\rangle = 0.000\times 10^{0}$.
   - Energy conservation: Step 1$\to$2 Bob leak $= 0.000\times 10^{0}$, accounting err $= 4.441\times 10^{-16}$; Step 2$\to$3 pulse energy exchange $|\Delta E_{\mathrm{pulse}}| = 8.882\times 10^{-16}$, Alice drift $= 2.220\times 10^{-16}$, analytic transfer err $= 3.886\times 10^{-16}$.
 
+</details>
+
 ### (d) Key Quantitative Findings & Open Questions
 - Bob extracts $\Delta(E_V + E_B) = -0.295444$ from the quasi-vacuum and stores $\Delta E_C = +0.295444$ in $C$ (37.4% of Alice's measurement cost $0.789184$, respecting $\Delta E_C \le \Delta E_A$) with exact global energy conservation across the conditional pulse.
 - **Open Question**: What depolarizing/amplitude-damping error threshold destroys net positive stored energy ($\Delta E_C > 0$) on NISQ hardware without readout-error mitigation?
 
 ---
 
-## Entry 4: `gw_layered_mirror.py` — Layered Gravitational Wave Mirror & Coupled Emitter-Deflector Scaling
+## Entry 4: Layered Gravitational Wave Mirror and Emitter-Deflector
+
+**Module**: `src/quantum_sensing/gw_layered_mirror.py` · **Figure**: `figures/gw_layered_mirror.png` · **Status**: **PASS**
 
 ### (a) Hypothesis & Physical Mechanism
-In the Newtonian limit of general relativity (Atanasov & Saxena, arXiv:2502.01687v2), the gauge-invariant metric trace perturbation $\psi = g^{\sigma\nu}\delta g_{\sigma\nu}$ obeys a massive wave equation with effective refractive index $n = \sqrt{(1-\varepsilon)/(1+\varepsilon)} \approx 1 - 2\Phi/c^2$. Alternating high-density-contrast fcc lattice-matched slabs (Al–Ir) create periodic index jumps; under raw quantum gluing ($R_{21} = -R_{12}$), even interface pairs cancel destructively ($R_{2\ell} = 0$), whereas quarter-wave/optical $\pi$-phase shifting makes reflections add constructively ($|r_N| = \tanh(N\,\mathrm{arctanh}\,R_{12})$), saturating unitarily toward $|r_N|^2 \to 1$. Coupling a hemispherical deflector to the superconducting quadrupole emitter (`josephson_quadrupole.py`) tests radiation-pressure propulsion consistent with Newton's third law.
+In the Newtonian limit of general relativity (Atanasov & Saxena, arXiv:2502.01687v2), the gauge-invariant metric trace perturbation $\psi = g^{\sigma\nu}\delta g_{\sigma\nu}$ obeys a massive wave equation with effective refractive index $n = \sqrt{(1-\varepsilon)/(1+\varepsilon)} \approx 1 - 2\Phi/c^2$. Alternating high-density-contrast fcc lattice-matched slabs (Al–Ir) create periodic index jumps; under raw quantum gluing ($R_{21} = -R_{12}$), even interface pairs cancel destructively ($R_{2\ell} = 0$), whereas quarter-wave/optical $\pi$-phase shifting makes reflections add constructively ($|r_N| = \tanh(N\,\mathrm{arctanh}\,R_{12})$), saturating unitarily toward $|r_N|^2 \to 1$. Coupling a hemispherical deflector to the superconducting quadrupole emitter (`src/quantum_sensing/josephson_quadrupole.py`) tests radiation-pressure propulsion consistent with Newton's third law.
 
 ### (b) Governing Equations & Corrected Paper Constants/Typos
 - **Units & Conventions**: Exact CODATA SI units; metric signature $(-, +, +, +)$ with $\varepsilon = 2\Phi/c^2 < 0$; plane waves $\chi \propto e^{i(\omega t - kx)}$; dispersion $k^2 = \mu^2 + n^2\omega^2/c^2$.
@@ -117,6 +146,11 @@ In the Newtonian limit of general relativity (Atanasov & Saxena, arXiv:2502.0168
   - **Hemispherical Deflector Geometry**: Exact angular integration gives $\eta_{\mathrm{geom}} = 1/2$ (isotropic) and $5/16$ (quadrupole $\sin^4\theta$), with $F_{\mathrm{thrust}} = \eta_{\mathrm{geom}} R_{\mathrm{eff}} P_{\mathrm{GW}}/c = -dp_{\mathrm{GW}}/dt$.
 
 ### (c) Symbolic & Numerical Verification Residuals
+All 11 SymPy identities reduce to exact `0`, $SU(1,1)$ flux unitarity holds to $2.220\times 10^{-14}$ in float64 and $8.255\times 10^{-122}$ in 140-digit `mpmath`, and Newton's 3rd law momentum balance holds to `0.000e+00`.
+
+<details>
+<summary>Raw Verification Output</summary>
+
 - **SymPy (11/11 exact `0` residuals)**: `gauge_invariance_delta_psi_eq_0_sec23`, `newtonian_refractive_index_eq46_52`, `massive_dispersion_relation_eq57`, `gluing_R12_formula_eq66`, `gluing_antisymmetry_R21_eq_neg_R12_eq70`, `single_interface_flux_unitarity`, `su11_even_cancellation_and_bragg_equiv`, `optical_unitary_saturation_identity`, `quadrupole_d3Dzz_exact_eq20`, `quadrupole_eq22_prefactor_68_over_15`, `hemispherical_eta_geom_integrals`.
 - **Transfer-Matrix & Coupled ODE Audit**:
   - Unitarity & $SU(1,1)$ across all $N \in [1, 100]$ sweeps: $\max||r|^2 + |t|^2 - 1| = 2.220\times 10^{-14}$, $\max\|M^\dagger\sigma_z M - \sigma_z\| = 8.489\times 10^{-12}$, $\max|\det M - 1| = 1.477\times 10^{-12}$, field-basis flux err $= 2.220\times 10^{-15}$.
@@ -124,13 +158,17 @@ In the Newtonian limit of general relativity (Atanasov & Saxena, arXiv:2502.0168
   - 140-digit `mpmath` binary exponentiation at physical Al–Ir saturation ($N = 2.736\times 10^{23}$, $NR = 4.00$): $|r_N|^2 = 0.99865905$, $|t_N|^2 = 0.00134095$, flux err $= 8.255\times 10^{-122}$.
   - Newton's 3rd law momentum balance residual: `0.000e+00`; nonlinear junction ODE vs. exact Eq. (22) at $\beta_V = 40$: $P_{\mathrm{ODE}} = 3.9709\times 10^{-59}\ \mathrm{W}$ vs. $P_{\mathrm{Eq22}} = 3.9334\times 10^{-59}\ \mathrm{W}$ (`rel err = 0.953%`).
 
+</details>
+
 ### (d) Key Quantitative Findings & Open Questions
 - While $N$-layer optical/Bragg reflection is rigorously unitary, reaching $|r_N|^2 \approx 0.999$ at Newtonian Al–Ir contrast ($R_{12} = 1.46\times 10^{-23}$) requires $N \sim 2.7\times 10^{23}$ phase-coherent interfaces. For a Nb junction ($A_z = 10\ \mathrm{nm}, M = 10^{-18}\ \mathrm{kg}, K_0 = 1\,\mu\mathrm{eV}$), coherent scaling $P_{\mathrm{GW}} \propto V^4 N_J^2$ spans $1.54\times 10^{-53}\ \mathrm{W}$ ($V=1\ \mathrm{mV}, N_J=1$) to $1.54\times 10^{-23}\ \mathrm{W}$ ($V=1\ \mathrm{V}, N_J=10^9$), yielding $F_{\mathrm{sat}} = 2.56\times 10^{-32}\ \mathrm{N}$ ($R=1$) and $F_{100} = 5.48\times 10^{-74}\ \mathrm{N}$ (100-layer Al–Ir).
 - **Open Question**: Can non-Newtonian superconducting gravitomagnetic/Cooper-pair coherence effects or resonant cavity back-action meaningfully enhance the single-interface contrast $R_{12}$ beyond the classical Newtonian bound $2G\Delta\rho(V/r)/c^2$?
 
 ---
 
-## Entry 5: `acrsa_sec_sim.py` — ACRSA Charge-Transfer Triplet Spin-Electric Coupling & Hopfion Quantum Sensing
+## Entry 5: ACRSA Triplet Spin-Electric Coupling and Hopfion Sensing
+
+**Module**: `src/quantum_sensing/acrsa_sec_sim.py` · **Figure**: `figures/acrsa_sec_sim.png` · **Status**: **PASS**
 
 ### (a) Hypothesis & Physical Mechanism
 The photogenerated charge-transfer triplet state ($S = 1$) of organic molecule ACRSA (Fontana et al., arXiv:2506.19640v2) possesses a collinear electric dipole moment and axial zero-field splitting (ZFS) tensor $D$. An external electric field $\mathbf{E}$ linearly Stark-shifts $D$ via spin-electric coupling (SEC), imprinting a phase $\Delta\Phi = 2\pi \delta f\, t_E$ onto a modified X-band Hahn-echo sequence. In a randomly oriented PMMA film, inversion symmetry ($\cos\theta \to -\cos\theta$) cancels the quadrature channel ($Q \equiv 0$) while preserving an orientation-selective in-phase cosine modulation; aligning molecular dipoles ($\mathbf{p} \parallel \mathbf{B}_0$) breaks inversion symmetry and unlocks full signed vector-field quadrature imaging of a 2D Rañada hopfion cross-section.
@@ -142,12 +180,19 @@ The photogenerated charge-transfer triplet state ($S = 1$) of organic molecule A
 - **Paper Parameters & EasySpin Convention Clarified**: $D = 317\ \mathrm{MHz}$, EasySpin `DStrain = 150 MHz` explicitly implemented as Gaussian FWHM ($\sigma_D = \mathrm{FWHM}/(2\sqrt{2\ln 2}) = 63.70\ \mathrm{MHz}$), $\nu_{\mathrm{mw}} = 9.775\ \mathrm{GHz}$, $\kappa = 0.59 \pm 0.15\ \mathrm{Hz/(V/m)}$, $E_{\mathrm{bench}} = 1.5\ \mathrm{MV/m}$, $\tau = 2.0\,\mu\mathrm{s}$, $T_{2e} = 2.5\,\mu\mathrm{s}$, zero-field ISC state $\rho_{\mathrm{ZF}} = \mathrm{diag}(0.025, 0.95, 0.025)$. Exact Hahn-echo readout signs after $x$-axis $\pi/2\text{--}\pi$ pulses proved symbolically: $I = -\mathrm{Tr}(\rho\sigma_y)$, $Q = -\mathrm{Tr}(\rho\sigma_x)$.
 
 ### (c) Symbolic & Numerical Verification Residuals
+All 8 SymPy identities reduce to exact `0`, 3×3 density-matrix trace/Hermiticity/unitarity hold to $\le 3.1\times 10^{-16}$, and isotropic PMMA quadrature nulling holds to $1.03\times 10^{-14}$.
+
+<details>
+<summary>Raw Verification Output</summary>
+
 - **SymPy (8/8 exact `0` residuals)**: `spin1_su2_algebra_and_casimir`, `H_parallel_eigenvalues_eq1`, `H_parallel_transition_freqs_eq1`, `H_perp_eigenvalues_eq1`, `H_perp_highfield_stark_limit`, `stark_shift_eq2_and_secular_P2`, `powder_inphase_sinc_and_quadrature_nulling` ($I_{\mathrm{iso}} = \sin\Phi/\Phi$, $Q_{\mathrm{iso}} = 0$), `hahn_echo_readout_operator_identity`.
 - **Numerical & Density-Matrix Audit**:
   - Eigenvalue & powder-integral cross-check: `rel_eig = 6.05e-16`, `sinc_err = 8.33e-16`, `Q_gl = 6.83e-18`.
   - 3×3 Liouville density-matrix evolution (including inhomogeneous detuning refocusing & Fig. 2b $t_E = 2\tau$ recovery): $|\Delta\mathrm{Tr}\,\rho| = 2.2\times 10^{-16}$, $\|\rho - \rho^\dagger\| = 5.6\times 10^{-17}$, $\lambda_{\min}(\rho) = 0.025$, $\|U^\dagger U - I\| = 3.1\times 10^{-16}$, echo phase error $= 3.3\times 10^{-16}$.
   - Isotropic quadrature nulling: $\max|Q_{\mathrm{Fig4}}| = 7.44\times 10^{-15}$, $\max|Q_{\mathrm{PMMA}}| = 1.03\times 10^{-14}$.
   - SI-scaled hopfion ($E_0 = 2.0\ \mathrm{MV/m}, L_0 = 1.0\ \mathrm{mm}, B_{\mathrm{hopf,max}} = 6.671\ \mathrm{mT}$): `peak_err = 0.0e+00`, normalized $|\mathbf{E}\cdot\mathbf{B}| = 1.3\times 10^{-16}$, $||\mathbf{E}|^2 - c^2|\mathbf{B}|^2| = 4.9\times 10^{-16}$.
+
+</details>
 
 ### (d) Key Quantitative Findings & Open Questions
 - Reproduces Fontana et al. X-band EDFS field positions ($B_Z = 337.88\ \mathrm{mT}$, $B_{\mathrm{Int}} = 340.00\ \mathrm{mT}$, $B_{XY} = 344.25\ \mathrm{mT}$), inverted Z/Int./XY modulation ordering between $\mathbf{E}\parallel\mathbf{B}_0$ and $\mathbf{E}\perp\mathbf{B}_0$, peak sensitivity $\delta f/E = 0.5001\ \mathrm{Hz/(V/m)}$ (paper: $\sim 0.51$), and minimum detectable field $E_{\min} = 1.240\times 10^5\ \mathrm{V/m}$ at $28.8\%$ contrast (paper: $\sim 1.2\times 10^5\ \mathrm{V/m}$, $\sim 29\%$).
@@ -156,7 +201,9 @@ The photogenerated charge-transfer triplet state ($S = 1$) of organic molecule A
 
 ---
 
-## Entry 6: `hopfion_fdtd.py` — 3D Yee FDTD of a Rañada $(1,1)$ Hopfion in Vacuum & Uniform Photonic Time Crystal
+## Entry 6: 3D Yee FDTD Hopfion in Vacuum and Uniform PTC
+
+**Module**: `src/topology_ptc/hopfion_fdtd.py` · **Figure**: `figures/hopfion_fdtd.png` · **Status**: **PASS**
 
 ### (a) Hypothesis & Physical Mechanism
 Time-modulating the permittivity of a spatially uniform lossless dielectric, $\varepsilon(t) = \varepsilon_b[1 + m\cos(2\omega_p t)]$, opens a parametric momentum bandgap ($k$-gap) in which wavevectors $\mathbf{k}$ are strictly conserved while energy grows exponentially via Mathieu/Hill instability (Lustig et al., *Optica* **5**, 1390, 2018; Lyubarov et al., *Science* **377**, 425, 2022). Because spatial uniformity decouples opposite circular-helicity subspaces ($\lambda = \pm 1$), a pure $+1$ chirality Rañada hopfion injected into a uniform PTC should experience strong parametric amplification of *both* electromagnetic energy $U(t)$ and magnetic helicity $H_m(t)$, while its late-time cycle-averaged topological ratio $\langle H_m / U\rangle$ shifts from the broadband vacuum invariant $1/2$ toward the $k$-gap spectral-selection value $1/k_{\mathrm{peak}}$.
@@ -172,12 +219,19 @@ Time-modulating the permittivity of a spatially uniform lossless dielectric, $\v
   For $\varepsilon_b = 4.0$, $m = 0.45$, $\omega_p = 1.25$ ($T_{\mathrm{mod}} = 2.5133$), 1D Floquet monodromy ($\det M = 1$) gives primary $k$-gap $[2.125, 2.675]\,L_0^{-1}$, $k_{\mathrm{peak}} = 2.400\,L_0^{-1}$, $1/k_{\mathrm{peak}} = 0.4167$, $\gamma_{\max} = 0.15139$.
 
 ### (c) Symbolic & Numerical Verification Residuals
+All 6 SymPy identities reduce to exact `0`, discrete divergence holds to $3.775\times 10^{-14}$ across all runs, radiation-gauge tracking holds to $6.26\times 10^{-16}$ relative error, and pre-boundary vacuum energy is conserved to $0.0319\%$.
+
+<details>
+<summary>Raw Verification Output</summary>
+
 - **SymPy (6/6 exact `0` residuals)**: `discrete_yee_div_curl_zero`, `radiation_gauge_B_eq_curl_A_tracking`, `time_varying_energy_and_helicity_balance`, `uniform_dielectric_hopfion_rescaling`, `ptc_helicity_mathieu_ode_and_ratio`, `yee_3d_cfl_and_mur2_abc_operator`.
 - **3D FDTD Benchmarks ($64^3$, 200 steps, 2nd-order Mur ABC)**:
   - CFL margins: vacuum $S = 0.5000 < 0.57735$, PTC $S_{\max} = 0.3371 < 0.57735$.
   - Exact divergence preservation: $\max|\nabla_h\cdot\mathbf{B}| = \max|\Delta\nabla_h\cdot\mathbf{B}| = 3.775\times 10^{-14}$ across all runs (`vacuum: 9.45e-15`, `static: 1.05e-14`, `ptc_full: 3.77e-14`).
   - Radiation-gauge tracking $|\mathbf{B} - \nabla_h\times\mathbf{A}|$: `vac/stat = 4.95e-15`, `ptc_rel = 6.26e-16`.
   - Pre-boundary conservation: Vacuum ($t \le 3.4$): $\Delta U = 0.0319\%$, $\Delta H_m = 0.7065\%$, $\Delta(H_m/U) = 3.518\times 10^{-3}$; Static $\varepsilon_b = 4.0$ ($t \le 6.8$): $\Delta U = 0.032\%$, $\Delta H_m = 0.728\%$, $\Delta(H_m/U) = 3.576\times 10^{-3}$. Initial $O(\Delta x^2)$ discretization offset vs. $2\pi^2, \pi^2$: $\Delta U_0 = 2.56\%$, $\Delta H_{m0} = 3.00\%$.
+
+</details>
 
 ### (d) Key Quantitative Findings & Open Questions
 - In `ptc_full`, parametric amplification boosts energy $U(20)/U_0 = 24.75\times$ ($490.8\times$ vs. static dielectric) and magnetic helicity $H_{m,\mathrm{peak}}/H_{m0} = 39.50\times$ ($H_m(20)/H_{m0} = 28.74\times$, $714.8\times$ vs. static) while keeping $H_m(t) > 0$ strictly everywhere.
@@ -186,19 +240,26 @@ Time-modulating the permittivity of a spatially uniform lossless dielectric, $\v
 
 ---
 
-## Entry 7: `ptc_slab_experiment.py` — Spatial Symmetry Breaking in Finite-Thickness PTC Slabs
+## Entry 7: Spatial Symmetry Breaking in Finite PTC Slabs
+
+**Module**: `src/topology_ptc/ptc_slab_experiment.py` · **Figure**: `figures/hopfion_ptc_slab_comparison.png` · **Status**: **PASS**
 
 ### (a) Hypothesis & Physical Mechanism
 Replacing a uniform full-volume PTC (`ptc_full`) with a finite-thickness PTC slab ($|z| \le z_{\mathrm{slab}}$, surrounded by vacuum $\varepsilon = 1$) breaks continuous $z$-translational symmetry at $z = \pm z_{\mathrm{slab}}$. The discontinuous index jump exerts a Helmholtz interface force that breaks Minkowski $z$-momentum conservation, reflects $+k_z \to -k_z$ waves with **flipped circular helicity** ($\lambda = +1 \to -1$), dilutes the late-time topological ratio $\langle H_m/U\rangle_{\mathrm{late}}$ beyond pure $k$-gap spectral selection, and sets up a competition between high-index dielectric waveguide trapping (redirecting radiation laterally along $\pm x, \pm y$) and axial $\pm z$ radiation leakage out through the Mur boundaries.
 
 ### (b) Governing Equations & Verified Sign/Symmetry Identities
-- **Piecewise Space-Time Permittivity**: $\varepsilon(z, t) = \varepsilon_b[1 + m\cos(2\omega_p t)]$ for $|z| \le z_{\mathrm{slab}}$ and $\varepsilon(z, t) = 1$ for $|z| > z_{\mathrm{slab}}$ ($\varepsilon_b = 4.0, m = 0.45, \omega_p = 1.25$, $z_{\mathrm{slab}} \in \{1.0, 2.0, 3.5\}\,L_0$; $64^3$ grid, 200 steps, importing Yee operators from `hopfion_fdtd.py`).
+- **Piecewise Space-Time Permittivity**: $\varepsilon(z, t) = \varepsilon_b[1 + m\cos(2\omega_p t)]$ for $|z| \le z_{\mathrm{slab}}$ and $\varepsilon(z, t) = 1$ for $|z| > z_{\mathrm{slab}}$ ($\varepsilon_b = 4.0, m = 0.45, \omega_p = 1.25$, $z_{\mathrm{slab}} \in \{1.0, 2.0, 3.5\}\,L_0$; $64^3$ grid, 200 steps, importing Yee operators from `src/topology_ptc/hopfion_fdtd.py`).
 - **Inhomogeneous Minkowski Momentum Continuity** (sign explicitly verified in SymPy):
   $$\partial_t (\mathbf{D}\times\mathbf{B})_i - \partial_j T_{ij} = +\frac{1}{2}|\mathbf{E}|^2 \partial_i \varepsilon(\mathbf{r}, t) - E_i(\nabla\cdot\mathbf{D}) - B_i(\nabla\cdot\mathbf{B}),$$
   where the dielectric slab experiences the Helmholtz force density $\mathbf{f}_{\mathrm{med}} = -\frac{1}{2}|\mathbf{E}|^2\nabla\varepsilon$ and exerts equal-and-opposite reaction force $+\frac{1}{2}|\mathbf{E}|^2\nabla\varepsilon$ on the EM field. Hence $P_{M,z} = \int(\mathbf{D}\times\mathbf{B})_z\,dV$ is conserved in `ptc_full` ($\nabla\varepsilon = 0$) before boundary arrival, but strictly broken in `ptc_slab`.
 - **Fresnel Spatial Helicity Flip & 3D Fourier Helical Projection**: At a spatial step $n_1 \to n_2$, an incident $\lambda = +1$ circular wave reflects with $r = (n_1 - n_2)/(n_1 + n_2)$ and exact opposite curl eigenvalue $\nabla\times\mathbf{E}_{\mathrm{ref}} = -k_1\mathbf{E}_{\mathrm{ref}}$ ($\lambda = -1$), diluting the standing-wave helicity ratio by $(1 - r^2)/(1 + r^2) = 2n_1 n_2/(n_1^2 + n_2^2) < 1$. In 3D $k$-space, $\tilde{\mathbf{B}}_\pm(\mathbf{k}) = \frac{1}{2}(\tilde{\mathbf{B}}_\perp \pm i\hat{\mathbf{k}}\times\tilde{\mathbf{B}}_\perp)$ projects cleanly onto $\pm 1$ helicity subspaces with opposite-helicity fraction $\chi_- = U_{B,-}/(U_{B,+} + U_{B,-})$.
 
 ### (c) Symbolic & Numerical Verification Residuals
+All 5 SymPy identities reduce to exact `0` and all 12 numerical checks pass across the 4 runs ($\max|\Delta\nabla_h\cdot\mathbf{B}| = 4.746\times 10^{-14}$, radiation-gauge tracking $\le 1.247\times 10^{-15}$, 3D helical Parseval error $6.404\times 10^{-16}$).
+
+<details>
+<summary>Raw Verification Output</summary>
+
 - **SymPy (5/5 exact `0` residuals)**: `inhom_minkowski_momentum_and_helmholtz_force`, `inhom_poynting_energy_and_helicity_balance`, `fresnel_spatial_reflection_helicity_flip_and_dilution`, `fourier_3d_helical_eigenmode_projection_parseval`, `discrete_yee_divB_and_gauge_across_slab_jump`.
 - **64³×200 Solver & Invariant Audit (12/12 PASS)**:
   - Equivalence vs. `hopfion_fdtd.run_fdtd_simulation`: max diff $= 3.55\times 10^{-15}$.
@@ -206,6 +267,8 @@ Replacing a uniform full-volume PTC (`ptc_full`) with a finite-thickness PTC sla
   - Discrete divergence across all 4 runs: $\max|\nabla_h\cdot\mathbf{B}| = 4.552\times 10^{-14} < 10^{-13}$, $\max|\Delta\nabla_h\cdot\mathbf{B}| = 4.746\times 10^{-14} < 10^{-13}$.
   - Radiation-gauge tracking: $\max|\mathbf{B} - \nabla_h\times\mathbf{A}|_{\mathrm{rel}} = 1.247\times 10^{-15}$ (`full: 5.91e-16`, `1.0: 1.25e-15`, `2.0: 5.99e-16`, `3.5: 6.77e-16`).
   - 3D `rfftn` helical Parseval error: $6.404\times 10^{-16}$; initial hopfion purity $\chi_-(0) \le 6.288\times 10^{-5}$.
+
+</details>
 
 ### (d) Key Quantitative Findings & Open Questions
 
@@ -223,14 +286,16 @@ Replacing a uniform full-volume PTC (`ptc_full`) with a finite-thickness PTC sla
 
 ---
 
-## Entry 8: `torus_knot_ptc.py` — Higher-Order $(2,3)$ Trefoil Knot vs. $(1,1)$ Hopfion in Photonic Time Crystal Slabs
+## Entry 8: Trefoil Torus Knot vs Hopfion in PTC Slabs
+
+**Module**: `src/topology_ptc/torus_knot_ptc.py` · **Figure**: `figures/torus_knot_ptc.png` · **Status**: **PASS**
 
 ### (a) Hypothesis & Physical Mechanism
 Replacing the canonical $(1,1)$ Rañada electromagnetic hopfion ($\mathrm{Lk} = +1$, vacuum $|H_m|/U = 1/2$) with the higher-order $(2,3)$ Bateman–Rañada trefoil torus knot ($\mathrm{Lk} = +6$, vacuum $|H_m|/U = 1/5$) dramatically shifts the initial radial wavenumber spectrum upward from $k \sim 1\text{–}3\,L_0^{-1}$ to $k \approx 5.5\text{–}6.5\,L_0^{-1}$—well above the primary Floquet momentum bandgap $[2.125, 2.675]\,L_0^{-1}$ ($k_{\mathrm{peak}} = 2.400\,L_0^{-1}$, $1/k_{\mathrm{peak}} = 0.4167$). In a uniform full-volume Photonic Time Crystal (`ptc_full`), parametric amplification selectively grows pure $\lambda = +1$ modes inside the $k$-gap, predicting an **inverted topological-ratio shift**: whereas $\langle H_m/U\rangle$ drops from $1/2$ toward $1/k_{\mathrm{peak}}$ for the $(1,1)$ hopfion, it must *rise* from below $1/5$ toward $1/k_{\mathrm{peak}}$ for the $(2,3)$ trefoil—forcing magnetic helicity $H_m(t)$ to amplify faster than total electromagnetic energy $U(t)$. Confining the PTC to finite slabs ($|z| \le z_{\mathrm{slab}}$, $z_{\mathrm{slab}} \in \{1.0, 2.0, 3.5\}\,L_0$) tests how Fresnel-reflected opposite-helicity mixing ($\chi_-$), interface-driven reconnection ($R_{EB} = -2\int \mathbf{E}\cdot\mathbf{B}\,dV$), and planar waveguide mode competition distort or unlink the delicate $\mathrm{Lk} = +6$ closed core field-line foliation.
 
 ### (b) Governing Equations & Exact $S^3$ Radiation-Gauge Construction
 - **Units & Conventions**: Natural Heaviside–Lorentz units ($c = \varepsilon_0 = \mu_0 = 1$, knot scale $L_0 = 1$); radiation/temporal gauge ($\Phi = 0$, $\partial_t\mathbf{A} = -\mathbf{E}$, $\mathbf{B} = \nabla\times\mathbf{A}$); conservative flux-form $64^3\times 200$ staggered Yee FDTD ($L = 12.8\,L_0$, $\Delta x = 0.20$, $\Delta t = 0.10$, $S = 0.50$, 2nd-order Mur ABC) with $\varepsilon(z, t) = \varepsilon_b[1 + m\cos(2\omega_p t)]$ for $|z| \le z_{\mathrm{slab}}$ and $1$ for $|z| > z_{\mathrm{slab}}$ ($\varepsilon_b = 4.0$, $m = 0.45$, $\omega_p = 1.25$; Floquet $k$-gap $[2.125, 2.675]\,L_0^{-1}$, $k_{\mathrm{peak}} = 2.400\,L_0^{-1}$, $1/k_{\mathrm{peak}} = 0.4167$, $\gamma_{\max} = 0.15139$).
-- **Generalized $(p,q)$ Bateman–Rañada Construction & Exact $S^3$ Invariants** (Kedia et al., *PRL* **111**, 150404, 2013; Arrayás, Bouwmeester & Trueba, *Phys. Rep.* **667**, 2017; `hopfion_potentials.py`):
+- **Generalized $(p,q)$ Bateman–Rañada Construction & Exact $S^3$ Invariants** (Kedia et al., *PRL* **111**, 150404, 2013; Arrayás, Bouwmeester & Trueba, *Phys. Rep.* **667**, 2017; `src/topology_ptc/hopfion_potentials.py`):
   $$\mathbf{F}_{p,q} = \mathbf{E} + i\sigma\mathbf{B} = -\sigma_{\mathrm{bat}}\nabla(\alpha^p)\times\nabla(\beta^q) = pq\,\alpha^{p-1}\beta^{q-1}\mathbf{F}_{1,1},$$
   with $\tau = t - i$, $D = r^2 - \tau^2$, $u = x + i\sigma y$, $v = \tau + z$, $\alpha = 1 - 2iv/D$, $\beta = 2u/D$. Pulling back to $S^3$ via stereographic projection ($u_s = \sin\chi$) yields exact Beta-integral invariants:
   $$U(p, q) = 2\pi^2\,\frac{pq\,p!\,q!}{(p+q-1)!}, \qquad H_m(p, q) = H_e(p, q) = \sigma\frac{U(p, q)}{p+q}, \qquad \frac{|H_m(p, q)|}{U(p, q)} = \frac{1}{p+q},$$
@@ -244,6 +309,11 @@ Replacing the canonical $(1,1)$ Rañada electromagnetic hopfion ($\mathrm{Lk} = 
   proving $dR/dg > 0$ whenever $k_h > k_g$ (the $(2,3)$ trefoil) and $dR/dg < 0$ whenever $k_h < k_g$ (the $(1,1)$ hopfion). Spatial slab reflections introducing opposite-helicity share $\chi_- = U_{B,-}/(U_{B,+}+U_{B,-})$ dilute the in-gap ratio linearly as $R_{\mathrm{mix}} = (1 - 2\chi_-)/k_g$ ($\partial R_{\mathrm{mix}}/\partial\chi_- = -2/k_g$).
 
 ### (c) Symbolic & Numerical Verification Residuals
+All 10 SymPy identities reduce to exact `0` and all 13 numerical checks pass across the 7 runs ($\mathrm{Lk}(2,3) = +6.00105$, $\max|\Delta\nabla_h\cdot\mathbf{B}| = 3.4\times 10^{-14}$, radiation-gauge tracking $1.8\times 10^{-15}$, inverted $\langle H_m/U\rangle$ shift `0.177 -> 0.313` vs. `0.500 -> 0.397`).
+
+<details>
+<summary>Raw Verification Output</summary>
+
 - **SymPy (10/10 exact `0` residuals)**:
   - `hopfion_potentials.verify_symbolic_torus_knots` (6/6): `general_pq_bateman_maxwell_nullity`, `cartesian_to_helical_operator_reduction`, `J_mn_antiderivative_recurrence`, `torus_knot_1_1_all_t_radiation_gauge`, `torus_knot_2_3_all_t_radiation_gauge`, `torus_knot_2_5_all_t_radiation_gauge`.
   - `torus_knot_ptc.verify_symbolic_torus_knot_ptc` (4/4): `s3_exact_energy_and_helicity_invariants`, `inverted_spectral_selection_shift_identity`, `opposite_helicity_mixing_dilution_law`, `discrete_yee_divB_zero_and_gauge_for_arbitrary_A`.
@@ -261,6 +331,8 @@ Replacing the canonical $(1,1)$ Rañada electromagnetic hopfion ($\mathrm{Lk} = 
   11. Inverted $\langle H_m/U\rangle$ shift: $(2,3)$ `ptc_full` **rises `0.177 -> 0.313`** while $(1,1)$ `ptc_full` **drops `0.500 -> 0.397`** (PASS; panel c).
   12. Trefoil helicity gain exceeds energy gain in `ptc_full`: $H_m/H_{m0} > U/U_0 > 1$ (PASS; panel b).
   13. Slab reflections enhance opposite-helicity mixing $\chi_-$ for both knots: $\chi_-(z_{\mathrm{slab}} = 2.0) > \chi_-(\mathrm{full})$ for both $(2,3)$ and $(1,1)$ (PASS; panel c inset).
+
+</details>
 
 ### (d) Key Quantitative Findings & Open Questions
 - **Inverted $\langle H_m/U\rangle$ Topological Shift (`0.177 -> 0.313`)**: Because the $(2,3)$ trefoil begins with its $k$-spectrum centered at $k \approx 5.5\text{–}6.5\,L_0^{-1}$ (far above $k_{\mathrm{peak}} = 2.400\,L_0^{-1}$), its initial discrete ratio $\langle H_m/U\rangle_0 = 0.177$ (finite-grid representation of continuum $1/5 = 0.200$) **rises strongly to `0.313`** in `ptc_full`—converging upward toward $1/k_{\mathrm{peak}} = 0.4167$—in exact opposition to the $(1,1)$ hopfion's downward shift (`0.500 -> 0.397`). Consequently, $(2,3)$ magnetic helicity amplifies faster than total energy ($H_m/H_{m0} > U/U_0$ across all modulated runs; panel b), even though net $(2,3)$ energy gain ($\approx 7.3\times$ in `ptc_full`, vs. $24.75\times$ for $(1,1)$) is lower owing to its smaller initial seed inside the $k$-gap.

@@ -58,7 +58,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 import sympy as sp
 
-import hopfion_fdtd as hf
+try:
+    from . import hopfion_fdtd as hf
+except ImportError:
+    import hopfion_fdtd as hf
 
 
 # =============================================================================
@@ -979,7 +982,7 @@ def main(argv: list[str] | None = None) -> int:
     for label, ok, detail in verif["checks"]:
         print(f"    [{'PASS' if ok else 'FAIL'}] {label:<54s} | {detail}")
 
-    fig_path = Path(__file__).resolve().parent / "figures" / "hopfion_ptc_slab_comparison.png"
+    fig_path = Path(__file__).resolve().parents[2] / "figures" / "hopfion_ptc_slab_comparison.png"
     plot_ptc_slab_comparison(exp, verif, fig_path)
     print(f"\n[5] 2-panel comparison figure saved: {fig_path}")
     print("=" * 94)

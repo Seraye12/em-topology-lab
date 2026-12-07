@@ -885,7 +885,7 @@ def main() -> int:
             f"{info['max_fd_rel']:9.2e} | {info['min_tang_dot']:9.6f} | {info['gauss_lk']:+9.5f}"
         )
 
-    fig_path = Path(__file__).resolve().parent / "figures" / "hopfion_potentials.png"
+    fig_path = Path(__file__).resolve().parents[2] / "figures" / "hopfion_potentials.png"
     plot_hopfion_slice(cons, fig_path, chirality=1)
     print(f"\n[5] Plot saved: {fig_path}")
     print("OVERALL STATUS: PASS (all symbolic, quadrature, FD, and Gauss-linking checks passed)")

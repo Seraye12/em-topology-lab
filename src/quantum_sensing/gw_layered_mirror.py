@@ -59,19 +59,34 @@ import mpmath as mp
 import numpy as np
 import sympy as sp
 
-from josephson_quadrupole import (
-    C_LIGHT,
-    E_CHARGE,
-    EQ22_EXACT_PREFACTOR,
-    G_NEWTON,
-    GW_QUANTUM_COUPLING,
-    JunctionParams,
-    PhysicalJunctionConfig,
-    Q_COOPER,
-    quadrupole_gw_power_analytic,
-    quadrupole_gw_power_ode,
-    simulate_single_junction,
-)
+try:
+    from .josephson_quadrupole import (
+        C_LIGHT,
+        E_CHARGE,
+        EQ22_EXACT_PREFACTOR,
+        G_NEWTON,
+        GW_QUANTUM_COUPLING,
+        JunctionParams,
+        PhysicalJunctionConfig,
+        Q_COOPER,
+        quadrupole_gw_power_analytic,
+        quadrupole_gw_power_ode,
+        simulate_single_junction,
+    )
+except ImportError:
+    from josephson_quadrupole import (
+        C_LIGHT,
+        E_CHARGE,
+        EQ22_EXACT_PREFACTOR,
+        G_NEWTON,
+        GW_QUANTUM_COUPLING,
+        JunctionParams,
+        PhysicalJunctionConfig,
+        Q_COOPER,
+        quadrupole_gw_power_analytic,
+        quadrupole_gw_power_ode,
+        simulate_single_junction,
+    )
 
 
 @dataclass(frozen=True)
@@ -871,7 +886,7 @@ def main() -> int:
         print(f"    PASS  {k:<28s} = {v:.6e}")
 
     # 5. Visualization
-    fig_path = Path(__file__).resolve().parent / "figures" / "gw_layered_mirror.png"
+    fig_path = Path(__file__).resolve().parents[2] / "figures" / "gw_layered_mirror.png"
     plot_gw_layered_mirror(
         mirror_cfg=mirror_cfg,
         N_sweep=N_sweep,
