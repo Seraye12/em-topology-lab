@@ -1,0 +1,23 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode & caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Exclude copyrighted / third-party reference PDFs while preserving papers/ directory
+papers/*.pdf
+!papers/.gitkeep
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
