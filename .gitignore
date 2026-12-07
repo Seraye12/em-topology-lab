@@ -21,3 +21,6 @@ papers/*.pdf
 Thumbs.db
 *.swp
 *.swo
+
+# Work-in-progress experiments
+wip/

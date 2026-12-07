@@ -15,6 +15,7 @@
 | [Entry #6](#entry-6-3d-yee-fdtd-hopfion-in-vacuum-and-uniform-ptc) | 3D Yee FDTD $(1,1)$ hopfion in vacuum & uniform PTC (`src/topology_ptc/hopfion_fdtd.py`) | Uniform PTC amplifies energy $24.75\times$ and helicity $39.50\times$ peak; late-time $\langle H_m/U\rangle = 0.3968$ matches Floquet $1/k_{\mathrm{peak}} = 0.4167$ via spectral selection | 6/6 SymPy `0`; $\|\Delta\nabla_h\cdot\mathbf{B}\| = 3.78\times 10^{-14}$ |
 | [Entry #7](#entry-7-spatial-symmetry-breaking-in-finite-ptc-slabs) | Finite-thickness PTC slabs $z_{\mathrm{slab}} \in \{1.0, 2.0, 3.5\}\,L_0$ (`src/topology_ptc/ptc_slab_experiment.py`) | Sharp slab interfaces break $P_{M,z}$ ($\Delta P_{M,z}$ up to 60.4%), peak opposite-helicity mixing at $\chi_- = 18.10\%$ ($z_{\mathrm{slab}}=2.0\,L_0$), and redirect 86.1% of leakage laterally | 5/5 SymPy `0`; $\|\Delta\nabla_h\cdot\mathbf{B}\| = 4.75\times 10^{-14}$ |
 | [Entry #8](#entry-8-trefoil-torus-knot-vs-hopfion-in-ptc-slabs) | Higher-order $(2,3)$ trefoil knot vs. $(1,1)$ hopfion in PTC slabs (`src/topology_ptc/torus_knot_ptc.py`) | Inverted $\langle H_m/U\rangle$ shift (`0.177 -> 0.313` for $(2,3)$ vs. `0.500 -> 0.397` for $(1,1)$); global helicity decouples from local topology (`Closed: 100% -> 0%` despite $f_{\mathrm{neg}}=4.3\%$) | 10/10 SymPy `0`; $\|\Delta\nabla_h\cdot\mathbf{B}\| = 3.4\times 10^{-14}$, $\mathrm{Lk}(2,3)=+6.00105$ |
+| [Entry #9](#entry-9-causal-dispersive-drude-lorentz-ptc-slab-for-a-trefoil-torus-knot) | Causal dispersive Drude–Lorentz PTC slab for a $(2,3)$ trefoil knot (`src/topology_ptc/torus_knot_causal_ptc.py`) | Causal ADE dispersion suppresses $m=0.45$ gain from $5585\times$ (instantaneous $\varepsilon(t)$) to $5.73\times$ ($\gamma=0$) and $3.22\times$ ($\gamma/\omega_0=0.02$); finite-slab leakage shifts the $\gamma/\omega_0=0.02$ gain threshold from bulk Floquet $m_{\mathrm{crit}}=0.058$ to $m \ge 0.31$ | 6/6 SymPy `0`; static PEC $\|\Delta U_{\mathrm{tot}}/U_0\| = 2.95\times 10^{-16}$; $\max\|\nabla_h\cdot\mathbf{B}\| = 8.17\times 10^{-13}$ |
 
 ---
 
@@ -339,6 +340,78 @@ All 10 SymPy identities reduce to exact `0` and all 13 numerical checks pass acr
 - **Shell-by-Shell $k$-Gap Condensation Across Slab Widths**: Late-time in-gap magnetic energy shares (panel b inset) reach **`77%`** for $(1,1)$ `ptc_full`, **`58%`** for $(2,3)$ `ptc_full`, **`62%`** for $(2,3)$ $z_{\mathrm{slab}} = 3.5\,L_0$, **`56%`** for $(2,3)$ $z_{\mathrm{slab}} = 2.0\,L_0$, and **`41%`** for $(2,3)$ $z_{\mathrm{slab}} = 1.0\,L_0$. The wide slab ($z_{\mathrm{slab}} = 3.5\,L_0$) achieves slightly higher late-time in-gap purity (`62%`) than `ptc_full` (`58%`) because non-amplified high-$k$ trefoil modes escape axially while parametrically growing $k$-gap modes remain waveguide-trapped.
 - **Thin-Slab Opposite-Helicity Mixing & Core Field-Line Unlinking**: Narrowing the slab intensifies Fresnel helicity flipping at $z = \pm z_{\mathrm{slab}}$: $\chi_-(t)$ remains smallest in `ptc_full` and $z_{\mathrm{slab}} = 3.5\,L_0$, increases at $z_{\mathrm{slab}} = 2.0\,L_0$, and surges past `20%–30%` during cavity bounces in the thin $z_{\mathrm{slab}} = 1.0\,L_0$ slab (transiently depressing $\langle H_m/U\rangle$ to $\approx 0.14\text{–}0.15$ before late-time $k$-gap condensation lifts it to $\approx 0.27$; panel c). Crucially, 3D RK4 core $\mathbf{B}$-field-line tracing reveals a sharp **decoupling of global helicity from local knot topology**: in the $z_{\mathrm{slab}} = 2.0\,L_0$ slab (panel d2), late-time helicity density remains overwhelmingly positive (`f_neg = 4.3%`) and retains its 2-lobe $xz$-plane core (`Lobes: 2 -> 2`), yet **core field-line closure drops completely (`Closed: 100% -> 0%`)** as slab-reflected opposite-helicity waves, $\mathbf{E}\cdot\mathbf{B}$ reconnection, and planar $k$-gap mode condensation unlink the closed $\mathrm{Lk} = +6$ trefoil field lines into open trajectories.
 - **Open Question**: Can shifting the PTC pump frequency upward so the primary Floquet $k$-gap aligns with the $(2,3)$ trefoil's spectral peak ($k_{\mathrm{peak}} \approx 6\,L_0^{-1}$, $\omega_p \approx 3.1$), paired with an impedance-matched dual-modulated slab ($\varepsilon(z, t) = \mu(z, t)$), suppress Fresnel helicity flipping and preserve closed $\mathrm{Lk} = +6$ trefoil field-line linking throughout parametric amplification?
+
+---
+
+## Entry 9: Causal Dispersive Drude-Lorentz PTC Slab for a Trefoil Torus Knot
+
+**Module**: `src/topology_ptc/torus_knot_causal_ptc.py` · **Figure**: `figures/torus_knot_causal_ptc.png` · **Status**: **PASS**
+
+### (a) Hypothesis & Physical Mechanism
+Instantaneous space-time permittivity models $\mathbf{D} = \varepsilon(\mathbf{r}, t)\mathbf{E}$ neglect Kramers–Kronig material inertia, finite resonance bandwidth, and Ohmic dissipation, thereby overestimating parametric $k$-gap amplification for broadband 3D electromagnetic knots. Replacing instantaneous $\varepsilon(t)$ with a causal, dispersive, and damped Auxiliary Differential Equation (ADE) Drude–Lorentz medium inside a smooth $C^1$ raised-cosine slab tests whether a 3D $(2,3)$ Bateman–Rañada trefoil torus knot sustains net electromagnetic energy and magnetic helicity amplification across modulation depth $m$ and normalized damping $\gamma/\omega_0$, and maps the finite-slab breakdown threshold against exact $4\times 4$ bulk causal Floquet theory.
+
+### (b) Governing Equations & Causal ADE Slab Formulation
+- **Units & Conventions**: Natural Heaviside–Lorentz units ($c = \varepsilon_0 = \mu_0 = 1$, knot scale $L_0 = 1$, with explicit $\varepsilon_0, \mu_0$ retained in SymPy continuum proofs); radiation/temporal gauge ($\Phi = 0$, $\partial_t\mathbf{A} = -\mathbf{E}$, $\mathbf{B} = \nabla\times\mathbf{A}$); 3D staggered Yee–ADE FDTD ($64^3$, $L = 12.8\,L_0$, $\Delta x = 0.20$, $\Delta t = 0.08$, $S = 0.40$, 250 steps to $T = 19.92\,L_0/c$, 2nd-order Mur ABC).
+- **Smooth-Slab Factored ADE System** (Yee 1966; Mur 1981; Taflove & Hagness 2005, Ch. 9; Solís, Kastner & Engheta, *Photonics Res.* **9**, 1842, 2021):
+  Inside a $C^1$ raised-cosine slab indicator $s(\mathbf{r}) \in [0, 1]$ (axial half-width $z_{\mathrm{slab}} = 2.6\,L_0$, taper $0.6\,L_0$, lateral Mur taper $h_{xy} = 5.4\,L_0$), setting $\varepsilon_\infty(\mathbf{r}) = 1 + s(\mathbf{r})(\varepsilon_{\infty,\mathrm{slab}} - 1)$, $\omega_p^2(\mathbf{r}, t) = s(\mathbf{r})\omega_{p0}^2[1 + m\cos(\Omega t)]$, and factoring $\mathbf{P} = s\tilde{\mathbf{P}}$, $\mathbf{J}_P = \partial_t\mathbf{P} = s\tilde{\mathbf{J}}$ eliminates $0/0$ singularities at the slab edges:
+  $$\partial_t\mathbf{B} = -\nabla\times\mathbf{E}, \qquad \partial_t\mathbf{D} = \nabla\times\mathbf{B}, \qquad \mathbf{D} = \varepsilon_\infty(\mathbf{r})\mathbf{E} + s(\mathbf{r})\tilde{\mathbf{P}},$$
+  $$\partial_t\tilde{\mathbf{P}} = \tilde{\mathbf{J}}, \qquad \partial_t\tilde{\mathbf{J}} + \gamma\tilde{\mathbf{J}} + \omega_0^2\tilde{\mathbf{P}} = \omega_p^2(t)\mathbf{E}.$$
+- **Operating Point & Instantaneous Baseline**: Tuned to the $(2,3)$ trefoil harmonic-mean wavenumber $k_{\mathrm{harm}} = p + q = 5\,L_0^{-1}$ with $\varepsilon_{\infty,\mathrm{slab}} = 1.5$, $\omega_0 = 3.5$, $\omega_{p0}^2 = 15.0$, $\Omega = 2\omega_{\mathrm{knot}} = 5.0$ ($\omega_{\mathrm{knot}} = 2.5 \Rightarrow \varepsilon_{\mathrm{DL}}(\omega_{\mathrm{knot}}) = 1.5 + 15/(12.25 - 6.25) = 4.000$, $k_{\mathrm{peak}} = 5.00\,L_0^{-1}$, group velocity $v_g = 0.303\,c$). The instantaneous baseline uses the identical smooth slab profile $s(\mathbf{r})$ with $\varepsilon_{\mathrm{slab}}(t) = 4.0[1 + m\cos(5.0\,t)]$.
+- **Exact Symplectic Energy & Yee–ADE Stability**: Total energy density $u_{\mathrm{tot}} = u_{\mathrm{EM}} + u_{\mathrm{mat}} = \frac{1}{2}(\varepsilon_\infty|\mathbf{E}|^2 + |\mathbf{B}|^2) + s(\mathbf{r})(|\tilde{\mathbf{J}}|^2 + \omega_0^2|\tilde{\mathbf{P}}|^2)/(2\omega_p^2(t))$ satisfies exact discrete symplectic conservation $U_{\mathrm{tot}}^{n+1} - U_{\mathrm{tot}}^n \equiv 0$ in the static lossless limit ($m=0, \gamma=0$). The coupled 3D Yee–ADE dispersion polynomial $\varepsilon_\infty\Lambda^2 - (\varepsilon_\infty\omega_0^2 + \omega_p^2 + k_d^2)\Lambda + \omega_0^2 k_d^2 = 0$ yields the exact worst-case CFL condition $\Lambda_+\Delta t^2/4 < 1$.
+
+### (c) Symbolic & Numerical Verification Residuals
+All 6 SymPy identities reduce to exact `0`, the lossless static ($m=0, \gamma=0$) PEC energy audit conserves total electromagnetic plus material energy to $2.953\times 10^{-16}$, and all 10 programmatic conservation, stability, and regime checks pass across the 13-run $64^3\times 250$ sweep.
+
+<details>
+<summary>Raw Verification Output</summary>
+
+- **SymPy (6/6 exact `0` residuals)**:
+  1. `drude_lorentz_chi_and_pole_causality` ($\chi(\omega) = \omega_p^2/(\omega_0^2 - \omega^2 - i\gamma\omega)$, both underdamped and overdamped poles strictly in the lower half-plane $\mathrm{Im}\,\omega < 0$).
+  2. `time_varying_poynting_medium_energy_balance` ($\partial_t(u_{\mathrm{EM}} + u_{\mathrm{mat}}) + \nabla\cdot(\mathbf{E}\times\mathbf{H}) = -\gamma|\dot{\mathbf{P}}|^2/(\varepsilon_0\omega_p^2) - \dot{\omega_p^2}(|\dot{\mathbf{P}}|^2 + \omega_0^2|\mathbf{P}|^2)/(2\varepsilon_0\omega_p^4)$).
+  3. `inhomogeneous_factored_slab_energy_balance` (smooth spatially varying $s(z), \varepsilon_\infty(z)$ with factored $\mathbf{P} = s\tilde{\mathbf{P}}$).
+  4. `discrete_yee_ade_symplectic_energy_conservation` ($U_{\mathrm{tot}}^{n+1} - U_{\mathrm{tot}}^n = 0$ identically for leapfrog Yee–ADE at $m=0, \gamma=0$).
+  5. `discrete_dl_yee_dispersion_and_cfl_polynomial` (exact quadratic eigenvalue polynomial and positive-discriminant proof).
+  6. `discrete_yee_div_curl_and_radiation_gauge` ($\nabla_h\cdot(\nabla_h\times\mathbf{E}) = 0$ and $\mathbf{B}^{n+1/2} = \nabla_h\times\mathbf{A}^{n+1/2}$).
+- **Lossless Static PEC Energy Audit ($24^3$, 80 steps, $m=0, \gamma=0$)**:
+  - $U_{\mathrm{tot}}(0) = U_{\mathrm{tot}}(T) = 96.254548$, $\max|\Delta U_{\mathrm{tot}}/U_{\mathrm{tot}}(0)| = 2.953\times 10^{-16} < 10^{-13}$.
+  - $\max|\nabla_h\cdot\mathbf{B}| = 1.416\times 10^{-14}$, $\max|\mathbf{B} - \nabla_h\times\mathbf{A}|_{\mathrm{rel}} = 5.641\times 10^{-16}$, CFL ratio $= 0.4800$.
+- **64³×250 Numerical Verification Suite (10/10 PASS across 13 sweep runs)**:
+  1. SymPy symbolic identities: **6/6 PASS** (all residuals `0`).
+  2. Lossless static PEC energy balance: $\max|\Delta U/U_0| = 2.953\times 10^{-16} < 10^{-13}$.
+  3. Discrete Yee divergence across all runs: $\max|\nabla_h\cdot\mathbf{B}| = 8.171\times 10^{-13} < 10^{-12}$ (all causal runs $\le 4.44\times 10^{-14}$; peak from $5585\times$-amplified `inst_m45`).
+  4. Radiation-gauge tracking across all runs: $\max|\mathbf{B} - \nabla_h\times\mathbf{A}|_{\mathrm{rel}} = 1.728\times 10^{-15} < 10^{-12}$.
+  5. Yee–ADE CFL stability across sweep: $\max(\Lambda_+\Delta t^2/4) = 0.4800 < 1.0$.
+  6. $4\times 4$ causal Floquet Liouville determinant identity $|\det M - e^{-\gamma T}|/e^{-\gamma T}$: $\max\text{err} = 2.12\times 10^{-9} < 10^{-5}$.
+  7. Initial $(2,3)$ core phase-winding integrity: $\nu_\phi(0) = +3.000$, $W_{2,3}(0) = 0.9935 > 0.90$.
+  8. Causal dispersion gain suppression vs. instantaneous $\varepsilon(t)$: `5.73x < 5585.04x` at $m = 0.45$.
+  9. Monotonic damping attenuation at $m = 0.45$ and passive control decay: `5.73x > 3.22x > 0.64x` ($\gamma/\omega_0 = 0.00, 0.02, 0.08$) and `ctrl = 0.385x < 1.0`.
+  10. Parametric gain vs. damped breakdown observed across phase diagram: `5.73x` ($m=0.45, \gamma=0$) vs. `0.10x` ($m=0.15, \gamma/\omega_0=0.08$).
+
+</details>
+
+### (d) Key Quantitative Findings
+
+| Regime / $(m, \gamma/\omega_0)$ | $U_{\mathrm{EM}}(T)/U_{\mathrm{EM}}(0)$ | $H_m(T)/H_m(0)$ | $\mathcal{H}(T)/\mathcal{H}(0)$ | $\langle\mathcal{H}/\mathcal{H}_0\rangle_{\mathrm{late}}$ | $W_{2,3}(T)$ | $\nu_\phi(T)$ | $\max\|\nabla_h\cdot\mathbf{B}\|$ | Status |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Inst. $\varepsilon(t)$ ($m=0.15$) | $1.550\times$ | $1.836\times$ | 1.1846 | 0.8098 | 0.333 | $-3.00$ | $2.67\times 10^{-14}$ | GAIN |
+| Inst. $\varepsilon(t)$ ($m=0.30$) | $61.045\times$ | $117.049\times$ | 1.9174 | 1.1762 | 0.451 | $-3.00$ | $1.02\times 10^{-13}$ | GAIN |
+| Inst. $\varepsilon(t)$ ($m=0.45$) | $5585.040\times$ | $11823.767\times$ | 2.1170 | 1.3137 | 0.480 | $-3.00$ | $8.17\times 10^{-13}$ | GAIN |
+| Causal ctrl ($m=0.00, \gamma/\omega_0=0.02$) | $0.385\times$ | $0.299\times$ | 0.7766 | 0.7884 | 0.582 | $+3.00$ | $3.59\times 10^{-14}$ | BREAKDOWN |
+| Causal ($m=0.15, \gamma/\omega_0=0.00$) | $0.911\times$ | $0.746\times$ | 0.8185 | 0.7875 | 0.515 | $-1.00$ | $3.66\times 10^{-14}$ | BREAKDOWN |
+| Causal ($m=0.30, \gamma/\omega_0=0.00$) | $1.787\times$ | $1.727\times$ | 0.9666 | 0.8238 | 0.371 | $-3.00$ | $3.22\times 10^{-14}$ | GAIN |
+| Causal ($m=0.45, \gamma/\omega_0=0.00$) | $5.728\times$ | $6.345\times$ | 1.1077 | 0.8404 | 0.377 | $-3.00$ | $4.44\times 10^{-14}$ | GAIN |
+| Causal ($m=0.15, \gamma/\omega_0=0.02$) | $0.482\times$ | $0.408\times$ | 0.8457 | 0.8058 | 0.421 | $-3.00$ | $3.50\times 10^{-14}$ | BREAKDOWN |
+| Causal ($m=0.30, \gamma/\omega_0=0.02$) | $0.979\times$ | $0.980\times$ | 1.0016 | 0.8416 | 0.317 | $-3.00$ | $4.11\times 10^{-14}$ | BREAKDOWN |
+| Causal ($m=0.45, \gamma/\omega_0=0.02$) | $3.223\times$ | $3.672\times$ | 1.1391 | 0.8549 | 0.360 | $-3.00$ | $4.39\times 10^{-14}$ | GAIN |
+| Causal ($m=0.15, \gamma/\omega_0=0.08$) | $0.099\times$ | $0.084\times$ | 0.8515 | 0.8010 | 0.137 | $-3.00$ | $2.89\times 10^{-14}$ | BREAKDOWN |
+| Causal ($m=0.30, \gamma/\omega_0=0.08$) | $0.197\times$ | $0.202\times$ | 1.0257 | 0.8469 | 0.197 | $-3.00$ | $3.26\times 10^{-14}$ | BREAKDOWN |
+| Causal ($m=0.45, \gamma/\omega_0=0.08$) | $0.639\times$ | $0.752\times$ | 1.1778 | 0.8707 | 0.318 | $-3.00$ | $3.33\times 10^{-14}$ | BREAKDOWN |
+
+- **Dispersion Suppression vs. Instantaneous $\varepsilon(t)$**: At $m = 0.45$, replacing instantaneous permittivity with a lossless causal Drude–Lorentz medium ($\gamma/\omega_0 = 0.00$) reduces final EM energy gain from $5585.040\times$ to $5.728\times$ (and magnetic helicity gain from $11823.767\times$ to $6.345\times$) because polariton inertia narrows the effective parametric $k$-gap and slows group transport ($v_g = 0.303\,c$).
+- **Bulk $4\times 4$ Floquet vs. Shifted Finite-Slab Gain Threshold ($m \ge 0.31$ at $\gamma/\omega_0 = 0.02$)**: Exact bulk causal Floquet monodromy yields linear threshold scaling $m_{\mathrm{crit}}(\gamma/\omega_0) = 0.000, 0.058, 0.117, 0.175, 0.233, 0.291$ at $\gamma/\omega_0 = 0.00, 0.02, 0.04, 0.06, 0.08, 0.10$. In the finite 3D slab ($z_{\mathrm{slab}} = 2.6\,L_0$), Mur radiative leakage and broadband out-of-gap trefoil dispersion shift the net gain boundary sharply rightward: lossless $m = 0.15$ decays ($0.911\times$), strong damping ($\gamma/\omega_0 = 0.08$) remains in breakdown through $m = 0.45$ ($0.639\times$), and at moderate damping ($\gamma/\omega_0 = 0.02$) the $64^3\times 250$ threshold crosses unity at **$m \ge 0.31$** ($U_{\mathrm{EM}}(T)/U_{\mathrm{EM}}(0) = 0.979\times$ and $H_m(T)/H_m(0) = 0.980\times$ at $m = 0.30$, rising to $1.046\times$ and $1.059\times$ at $m = 0.31$, and reaching $3.223\times$ and $3.672\times$ at $m = 0.45$).
+- **Normalized Helicity Retention & Core Phase Winding**: Across all modulated causal runs, normalized helicity purity $\mathcal{H}(T)/\mathcal{H}(0)$ spans $0.8185\text{–}1.1778$ (late-time cycle-averaged $\langle\mathcal{H}/\mathcal{H}_0\rangle_{\mathrm{late}} = 0.7875\text{–}0.8707$), while core $m_\phi = +3$ azimuthal chiral integrity $W_{2,3}(t)$ drops from $0.9935$ to $0.317\text{–}0.377$ in the near-threshold and amplifying causal regimes ($0.582$ in the unmodulated damped control).
+
+
 
 
 

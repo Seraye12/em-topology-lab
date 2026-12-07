@@ -18,8 +18,12 @@
   2. All sign, gauge, metric, and quantum-gate conventions (e.g., $R_y(\alpha) = \exp(-i\alpha\sigma_y/2)$).
   3. Exact equation, figure, and table citations to the source papers in `papers/`.
 
-## 4. Environment & Modular Architecture
+## 4. Environment, Repository Layout & Modular Architecture
 - Execute and validate all scripts using the workspace virtual environment:
   `.venv\Scripts\python.exe`
+- Repository layout:
+  - Electromagnetic topology and Photonic Time Crystal FDTD modules live in `src/topology_ptc/`.
+  - Quantum sensing, superconducting junction, gravitational-wave mirror, and QET modules live in `src/quantum_sensing/`.
+  - Rendered diagnostic plots (using the headless Matplotlib `Agg` backend) are saved under `figures/` without blocking CLI execution.
+  - Analytical derivations, verified conservation residuals, and quantitative findings are documented in `docs/LAB_NOTEBOOK.md`.
 - Keep physics kernels as pure, importable functions separated from plotting and `main()` CLI execution so modules can be tested and composed cleanly.
-- Use the headless Matplotlib `Agg` backend for figure generation and save plots under `figures/` without blocking CLI execution.
