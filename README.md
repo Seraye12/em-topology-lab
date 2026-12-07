@@ -1,4 +1,4 @@
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.YOUR_DOI_NUMBER.svg)](https://doi.org/10.5281/zenodo.YOUR_DOI_NUMBER)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.14298371.svg)](https://doi.org/10.5281/zenodo.14298371)
 
 # em-topology-lab
 
