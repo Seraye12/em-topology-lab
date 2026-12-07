@@ -1,7 +1,8 @@
 {
   "title": "em-topology-lab: Symbolic and 3D Yee FDTD Exploration of Electromagnetic Torus Knots, Photonic Time-Crystal Slabs, and Quantum Sensor Coupling",
+  "version": "1.3.0",
   "upload_type": "software",
-  "description": "A verified computational physics laboratory comprising eight Python modules with mandatory SymPy exact-zero symbolic proofs and numerical conservation suites. Covers closed-form radiation-gauge (1,1) Ranada hopfions and higher-order (p,q) Bateman-Ranada torus knots (including the (2,3) trefoil), 3D staggered Yee FDTD simulations in uniform and finite-thickness Photonic Time Crystal (PTC) slabs, nonlinear superconducting tunnel junction quadrupole A-modulation, layered gravitational-wave mirror SU(1,1) transfer matrices, 3-qubit Quantum Energy Teleportation (QET) and storage, and ACRSA charge-transfer triplet molecular spin-electric quantum sensing of hopfion fields. AI-Assisted Research Disclosure: Simulation scripts, SymPy symbolic verification proofs, and numerical conservation harnesses were generated and audited via AI-assisted workflows grounded in curated open-access literature.",
+  "description": "A verified computational physics laboratory comprising eleven Python modules with mandatory SymPy exact-zero symbolic proofs and numerical conservation suites. Covers closed-form radiation-gauge (1,1) Ranada hopfions and higher-order (p,q) Bateman-Ranada torus knots (including the (2,3) trefoil), 3D staggered Yee and causal Drude-Lorentz ADE FDTD simulations in uniform and finite-thickness Photonic Time Crystal (PTC) slabs, super-light-line alternating N-vortex toroidal anapole rings with 3-level O(dx^2) Richardson grid-convergence audits, nonlinear superconducting tunnel junction quadrupole A-modulation, layered gravitational-wave mirror SU(1,1) transfer matrices, 3-qubit Quantum Energy Teleportation (QET) and storage, and ACRSA charge-transfer triplet molecular spin-electric quantum sensing of hopfion fields. AI-Assisted Research Disclosure: Simulation scripts, SymPy symbolic verification proofs, and numerical conservation harnesses were generated and audited via AI-assisted workflows grounded in curated open-access literature.",
   "creators": [
     {
       "name": "Seraye12",
@@ -16,6 +17,7 @@
     "hopfion",
     "torus knots",
     "trefoil knot",
+    "toroidal anapole",
     "photonic time crystals",
     "FDTD",
     "Yee lattice",

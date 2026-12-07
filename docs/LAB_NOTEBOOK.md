@@ -16,6 +16,7 @@
 | [Entry #7](#entry-7-spatial-symmetry-breaking-in-finite-ptc-slabs) | Finite-thickness PTC slabs $z_{\mathrm{slab}} \in \{1.0, 2.0, 3.5\}\,L_0$ (`src/topology_ptc/ptc_slab_experiment.py`) | Sharp slab interfaces break $P_{M,z}$ ($\Delta P_{M,z}$ up to 60.4%), peak opposite-helicity mixing at $\chi_- = 18.10\%$ ($z_{\mathrm{slab}}=2.0\,L_0$), and redirect 86.1% of leakage laterally | 5/5 SymPy `0`; $\|\Delta\nabla_h\cdot\mathbf{B}\| = 4.75\times 10^{-14}$ |
 | [Entry #8](#entry-8-trefoil-torus-knot-vs-hopfion-in-ptc-slabs) | Higher-order $(2,3)$ trefoil knot vs. $(1,1)$ hopfion in PTC slabs (`src/topology_ptc/torus_knot_ptc.py`) | Inverted $\langle H_m/U\rangle$ shift (`0.177 -> 0.313` for $(2,3)$ vs. `0.500 -> 0.397` for $(1,1)$); global helicity decouples from local topology (`Closed: 100% -> 0%` despite $f_{\mathrm{neg}}=4.3\%$) | 10/10 SymPy `0`; $\|\Delta\nabla_h\cdot\mathbf{B}\| = 3.4\times 10^{-14}$, $\mathrm{Lk}(2,3)=+6.00105$ |
 | [Entry #9](#entry-9-causal-dispersive-drude-lorentz-ptc-slab-for-a-trefoil-torus-knot) | Causal dispersive Drude–Lorentz PTC slab for a $(2,3)$ trefoil knot (`src/topology_ptc/torus_knot_causal_ptc.py`) | Causal ADE dispersion suppresses $m=0.45$ gain from $5585\times$ (instantaneous $\varepsilon(t)$) to $5.73\times$ ($\gamma=0$) and $3.22\times$ ($\gamma/\omega_0=0.02$); finite-slab leakage shifts the $\gamma/\omega_0=0.02$ gain threshold from bulk Floquet $m_{\mathrm{crit}}=0.058$ to $m \ge 0.31$ | 6/6 SymPy `0`; static PEC $\|\Delta U_{\mathrm{tot}}/U_0\| = 2.95\times 10^{-16}$; $\max\|\nabla_h\cdot\mathbf{B}\| = 8.17\times 10^{-13}$ |
+| [Entry #10](#entry-10-super-light-line-toroidal-anapole-vortex-rings-and-3-level-grid-convergence-audit) | Super-light-line alternating $N$-vortex toroidal anapole rings in an open causal Drude–Lorentz PTC slab (`src/topology_ptc/anapole_vortex_ring_ptc.py`, `src/topology_ptc/anapole_grid_convergence.py`) | Locking $k_\phi = M/R_0 > k_{\mathrm{vac}} = 2.50\,L_0^{-1}$ suppresses axial leakage $10.4\times$ ($\Phi_z/U_0: 0.6338 \to 0.0610$) and halves $m_{\mathrm{crit}}$ ($0.31 \to 0.155$, $-50.0\%$ at $64^3$); 3-level ($64^3, 96^3, 128^3$) $\mathcal{O}(\Delta x^2)$ Richardson audit ($p_{\mathrm{obs}} \approx 2.0$) proves continuum $m_{\mathrm{crit}}^{\mathrm{trefoil}} = 0.3399$ vs. $m_{\mathrm{crit}}^{\mathrm{N12\_R200}} = 0.1705$ ($\Delta m_{\mathrm{crit}} = 0.1693$, **$-49.8\%$**) | 10/10 SymPy `0` (4 + 6); bit-for-bit equiv `0.0`; $\max\|\nabla_h\cdot\mathbf{B}\| = 3.6\times 10^{-14}$ ($64^3$) / $1.2\times 10^{-13}$ ($128^3$); $\max\|k_{\mathrm{eff}}-5\| = 2.1\times 10^{-6}$ |
 
 ---
 
@@ -410,6 +411,77 @@ All 6 SymPy identities reduce to exact `0`, the lossless static ($m=0, \gamma=0$
 - **Dispersion Suppression vs. Instantaneous $\varepsilon(t)$**: At $m = 0.45$, replacing instantaneous permittivity with a lossless causal Drude–Lorentz medium ($\gamma/\omega_0 = 0.00$) reduces final EM energy gain from $5585.040\times$ to $5.728\times$ (and magnetic helicity gain from $11823.767\times$ to $6.345\times$) because polariton inertia narrows the effective parametric $k$-gap and slows group transport ($v_g = 0.303\,c$).
 - **Bulk $4\times 4$ Floquet vs. Shifted Finite-Slab Gain Threshold ($m \ge 0.31$ at $\gamma/\omega_0 = 0.02$)**: Exact bulk causal Floquet monodromy yields linear threshold scaling $m_{\mathrm{crit}}(\gamma/\omega_0) = 0.000, 0.058, 0.117, 0.175, 0.233, 0.291$ at $\gamma/\omega_0 = 0.00, 0.02, 0.04, 0.06, 0.08, 0.10$. In the finite 3D slab ($z_{\mathrm{slab}} = 2.6\,L_0$), Mur radiative leakage and broadband out-of-gap trefoil dispersion shift the net gain boundary sharply rightward: lossless $m = 0.15$ decays ($0.911\times$), strong damping ($\gamma/\omega_0 = 0.08$) remains in breakdown through $m = 0.45$ ($0.639\times$), and at moderate damping ($\gamma/\omega_0 = 0.02$) the $64^3\times 250$ threshold crosses unity at **$m \ge 0.31$** ($U_{\mathrm{EM}}(T)/U_{\mathrm{EM}}(0) = 0.979\times$ and $H_m(T)/H_m(0) = 0.980\times$ at $m = 0.30$, rising to $1.046\times$ and $1.059\times$ at $m = 0.31$, and reaching $3.223\times$ and $3.672\times$ at $m = 0.45$).
 - **Normalized Helicity Retention & Core Phase Winding**: Across all modulated causal runs, normalized helicity purity $\mathcal{H}(T)/\mathcal{H}(0)$ spans $0.8185\text{–}1.1778$ (late-time cycle-averaged $\langle\mathcal{H}/\mathcal{H}_0\rangle_{\mathrm{late}} = 0.7875\text{–}0.8707$), while core $m_\phi = +3$ azimuthal chiral integrity $W_{2,3}(t)$ drops from $0.9935$ to $0.317\text{–}0.377$ in the near-threshold and amplifying causal regimes ($0.582$ in the unmodulated damped control).
+
+---
+
+## Entry 10: Super-Light-Line Toroidal Anapole Vortex Rings and 3-Level Grid-Convergence Audit
+
+**Modules**: `src/topology_ptc/anapole_vortex_ring_ptc.py`, `src/topology_ptc/anapole_grid_convergence.py` · **Figures**: `figures/anapole_vortex_ring_ptc.png`, `figures/anapole_grid_convergence.png` · **Status**: **PASS**
+
+### (a) Hypothesis & Physical Mechanism
+In Entry #9, open-slab radiative leakage shifted the causal Drude–Lorentz PTC gain threshold for a $(2,3)$ trefoil knot at moderate damping ($\gamma/\omega_0 = 0.02$) more than $5\times$ above the bulk $4\times 4$ Floquet floor ($m_{\mathrm{bulk}} = 0.0583 \to m_{\mathrm{crit}} \approx 0.31$). To close this radiative gap without enclosing the slab in mirrors, we replace the compact $(2,3)$ trefoil with a helical **alternating $N$-vortex toroidal anapole ring** ($M = N/2$ full azimuthal periods at major radius $R_0$, calibrated via 1D `brentq` so the discrete RMS wavenumber remains locked at $k_{\mathrm{eff}} = 5.000\,L_0^{-1}$ matching the Entry #9 polariton operating point $\omega_{\mathrm{knot}} = 2.50$, $\varepsilon_{\mathrm{DL}} = 4.000$). Two synergistic mechanisms suppress open-slab leakage:
+1. **Azimuthal Multipole Cancellation ($N \ge 4$, $M = N/2 \ge 2$)**: Alternating counter-rotating poloidal vortices cancel the net magnetic dipole ($\mathbf{m} = \mathbf{0}$), electric dipole ($\mathbf{p} = \mathbf{0}$), and electric quadrupole ($Q_{ij} = 0$) identically, forcing far-field radiation onto centrifugal multipoles $P_{\mathrm{rad}} \propto (k R_0)^{2M+2}$ while retaining strictly non-zero magnetic helicity $H_m > 0$.
+2. **Vacuum Light-Line Locking ($k_\phi = M/R_0 > k_{\mathrm{vac}} = 2.50\,L_0^{-1}$)**: Inside the open slab, modes with azimuthal wavenumber $k_\phi = M/R_0$ exceeding the surrounding vacuum light line $k_{\mathrm{vac}} = \omega_{\mathrm{knot}}/c = 2.50\,L_0^{-1}$ have imaginary axial vacuum wavevector $k_{z,\mathrm{vac}} = i\sqrt{k_\phi^2 - k_{\mathrm{vac}}^2}$ and become evanescent in $\pm z$ vacuum, trapping field energy inside the slab and sharply reducing the break-even modulation threshold $m_{\mathrm{crit}}$.
+
+### (b) Governing Equations & SymPy-Verified Analytical Structure
+- **Units & Open Causal Slab Parameters** (identical to Entry #9): Natural Heaviside–Lorentz units ($c = \varepsilon_0 = \mu_0 = 1$, $L_0 = 1$); radiation gauge ($\Phi = 0$, $\partial_t\mathbf{A} = -\mathbf{E}$, $\mathbf{B} = \nabla\times\mathbf{A}$); smooth $C^1$ raised-cosine Drude–Lorentz PTC slab ($z_{\mathrm{slab}} = 2.6\,L_0$, $\delta_z = 0.6\,L_0$; $\varepsilon_{\infty,\mathrm{slab}} = 1.5$, $\omega_0 = 3.5$, $\omega_{p0}^2 = 15.0$, $\Omega_{\mathrm{mod}} = 5.0$, $\gamma/\omega_0 = 0.02$, 2nd-order Mur ABC, Courant $S = 0.40$, physical duration $T = 20.0\,L_0/c$).
+- **Helical Alternating $N$-Vortex Toroidal Anapole Potential** ($\rho = R - R_0$, $r_{\min}^2 = \rho^2 + z^2$, $M = N/2$, $\sigma = +1$):
+  $$\mathbf{A}_0(\mathbf{r}) = \cos(M\phi)\exp\!\left(-\frac{r_{\min}^2}{2 a_{\mathrm{core}}^2}\right)\left[\hat{\mathbf{e}}_\phi + \frac{\sigma}{a_{\mathrm{core}}}(z\hat{\mathbf{e}}_R - \rho\hat{\mathbf{e}}_z)\right],$$
+  discretized directly on staggered Yee edges with $\mathbf{B}_0 = \nabla_h\times\mathbf{A}_0$ (exact $\nabla_h\cdot\mathbf{B}_0 = 0$) and $\mathbf{E}_0 = (\omega_{\mathrm{knot}}\varepsilon_{\mathrm{eff}})^{-1}\nabla_h^*\times\mathbf{B}_0$ (exact dual $\nabla_h^*\cdot\mathbf{E}_0 = 0$).
+- **Exact Symbolic Invariants & Calibration Identities**:
+  - For all even $N \ge 4$ ($M \ge 2$): $\mathbf{m} = \mathbf{0}$, $\mathbf{p} = \mathbf{0}$, $Q_{ij} = 0$, spherical-Bessel centrifugal radiation scaling $P_{\mathrm{rad}} \propto (k R_0)^{2M+2}$, and exact non-zero helicity $H_m(M \ge 1) = 2\pi^2 R_0 a_{\mathrm{core}}\sigma > 0$ ($H_m(0) = 4\pi^2 R_0 a_{\mathrm{core}}\sigma$).
+  - Large-aspect-ratio poloidal wavenumber $k_{\mathrm{pol}}^2 = \frac{\int|\nabla\times\mathbf{B}|^2 dV}{\int|\mathbf{B}|^2 dV} = \frac{8}{3 a_{\mathrm{core}}^2}$, providing the initial bracket for exact 1D `brentq` tuning of $a_{\mathrm{core}}$ so discrete Yee $k_{\mathrm{eff}} = 5.000\,L_0^{-1}$ across every $(N, R_0)$ and grid resolution $\Delta x$.
+- **3-Level $\mathcal{O}(\Delta x^2)$ Richardson Extrapolation** ($64^3, 96^3, 128^3$ at fixed $L = 12.8\,L_0$, $S = 0.40$, exact $T = 20.0\,L_0/c$, fixed vacuum Poynting box $|x|,|y| = 6.00\,L_0, |z| = 3.60\,L_0$):
+  With refinement ratio $r = h_{96}/h_{128} = 4/3$, the 2nd-order continuum estimate is $Q_{\mathrm{Rich}}^{(2)} = (16 Q_{128} - 9 Q_{96})/7$, and an exact $\mathcal{O}(\Delta x^2)$ scheme obeys $(Q_{64} - Q_{96})/(Q_{96} - Q_{128}) = (h_{64}^2 - h_{96}^2)/(h_{96}^2 - h_{128}^2) = 20/7 \approx 2.857$.
+
+### (c) Symbolic & Numerical Verification Residuals
+All 10 SymPy proofs (4 in `anapole_vortex_ring_ptc.py` + 6 in `anapole_grid_convergence.py`) reduce to exact `0`, both $24^3 \times 40$ solver-equivalence audits match bit-for-bit (`0.0` relative error), discrete divergence stays $\le 1.2\times 10^{-13}$ through $128^3 \times 500$, and $k_{\mathrm{eff}}$ remains locked to $5.000$ within $2.1\times 10^{-6}$ across all grids.
+
+<details>
+<summary>Raw Verification Output</summary>
+
+- **SymPy — `anapole_vortex_ring_ptc.verify_symbolic_anapole()` (4/4 exact `0` residuals)**:
+  `multipole_cancellation_and_centrifugal_scaling`, `coupled_toroidal_poloidal_nonzero_helicity`, `poloidal_k_eff_and_dl_operating_point`, `discrete_dual_yee_div_curl_zero`.
+- **SymPy — `anapole_grid_convergence.verify_symbolic_grid_convergence()` (6/6 exact `0` residuals)**:
+  `richardson_2nd_order_r4over3_cancels_O_dx2`, `richardson_3level_cancels_O_dx2_and_O_dx4`, `nonuniform_3level_p2_ratio_20_over_7`, `yee_3d_dispersion_second_order_O_dx2`, `exact_T20_parity_and_shared_poynting_nodes`, `loglinear_m_crit_exact_exponential_recovery`.
+- **Numerical Kernel & Bit-for-Bit Equivalence Audits (PASS)**:
+  - `anapole_grid_convergence.verify_numerical_analysis_kernels()`: 4/4 PASS (`num_richardson_2nd_exact_on_O_dx2`, `num_observed_order_recovers_p2`, `num_richardson_3level_exact_on_O_dx4`, `num_loglinear_exact_on_exp_gain`).
+  - `anapole_vortex_ring_ptc.run_solver_equivalence_audit(24, 40)` vs. `torus_knot_causal_ptc.run_causal_slab_fdtd`: `max_rel_U_diff = 0.0`, `max_rel_Hm_diff = 0.0`.
+  - `anapole_grid_convergence.run_solver_equivalence_audit(24, 40)` vs. `anapole_vortex_ring_ptc.run_anapole_causal_slab_fdtd`: `max_rel_U_diff = 0.0`, `max_rel_Hm_diff = 0.0`.
+- **Full 3D Yee–ADE Conservation Bounds (PASS)**:
+  - 5-configuration $64^3 \times 250$ sweep (`figures/anapole_vortex_ring_ptc.png`): $\max|\nabla_h\cdot\mathbf{B}| = 3.6\times 10^{-14}$, all checks PASSED.
+  - 3-level ($64^3, 96^3, 128^3$) convergence audit (`figures/anapole_grid_convergence.png`): exact $T = 20.0\,L_0/c$, $S = 0.40$, $\max|\nabla_h\cdot\mathbf{B}| = 1.2\times 10^{-13}$, $\max\mathrm{CFL} = 0.4800 < 1$, $\max|k_{\mathrm{eff}} - 5| = 2.1\times 10^{-6}$, bulk $4\times 4$ Floquet floor $m_{\mathrm{bulk}} = 0.0583$, all checks PASSED.
+
+</details>
+
+### (d) Key Quantitative Findings & Open Questions
+
+#### 1. Five-Configuration $64^3 \times 250$ Open-Slab Sweep (`figures/anapole_vortex_ring_ptc.png`)
+
+| Configuration | $M = N/2$ | $R_0/L_0$ | $k_\phi = M/R_0$ ($k_\phi/k_{\mathrm{vac}}$) | Regime | Lossless $\Phi_{\mathrm{rad}}/U_0$ | Axial Share $z\%$ ($\Phi_z/\Phi_{\mathrm{lat}}$) | $m_{\mathrm{crit}}$ ($\gamma/\omega_0=0.02$) | vs. Trefoil ($0.31$) |
+|---|---:|---:|---:|---|---:|---:|---:|---:|
+| **`N00_R240`** | 0 | 2.40 | $0.000$ ($0.00\,k_{\mathrm{vac}}$) | Sub-light-line | 1.029 | 62% ($1.6\times$, $\Phi_z/U_0 = 0.6338$) | 0.253 | $-18.4\%$ |
+| **`N06_R240`** | 3 | 2.40 | $1.250$ ($0.50\,k_{\mathrm{vac}}$) | Sub-light-line | 0.945 | 53% ($1.1\times$) | 0.253 | $-18.4\%$ |
+| **`N12_R240`** | 6 | 2.40 | $2.500$ ($1.00\,k_{\mathrm{vac}}$) | Light line | 0.618 | 24% ($0.31\times$) | 0.208 | $-32.9\%$ |
+| **`N14_R240`** | 7 | 2.40 | $2.917$ ($1.17\,k_{\mathrm{vac}}$) | **Super-light-line** | 0.553 | 13% ($0.15\times$) | 0.178 | $-42.6\%$ |
+| **`N12_R200`** | 6 | 2.00 | $3.000$ ($1.20\,k_{\mathrm{vac}}$) | **Super-light-line** | **0.480** | **13%** ($0.15\times$, $\Phi_z/U_0 = 0.0610$) | **0.155** | **$-50.0\%$** |
+
+- **Light-Line Locking & $10.4\times$ Axial Radiation Suppression**: Below the vacuum light line (`N00_R240` $\to$ `N06_R240`), multipole cancellation modestly lowers total lossless leakage ($1.029 \to 0.945$) while leaving $m_{\mathrm{crit}} = 0.253$ unchanged. Crossing $k_\phi \ge k_{\mathrm{vac}} = 2.50\,L_0^{-1}$ triggers a sharp physical transition: axial lossless Poynting flux drops **$10.4\times$** ($\Phi_z/U_0: 0.6338 \to 0.0610$; axial share $62\% \to 13\%$), reducing $m_{\mathrm{crit}}$ cleanly with $k_\phi/k_{\mathrm{vac}}$ from $0.253 \to 0.208$ (`N12_R240`) $\to 0.178$ (`N14_R240`) $\to \mathbf{0.155}$ (`N12_R200`)—a **$50.0\%$ raw threshold reduction** relative to the Entry #9 $(2,3)$ trefoil baseline ($0.31$), while maintaining high azimuthal $M$-fold mode integrity $W_M(T) \approx 0.99$ in the amplifying regime.
+
+#### 2. Three-Level ($64^3, 96^3, 128^3$) $\mathcal{O}(\Delta x^2)$ Richardson Grid-Convergence Audit (`figures/anapole_grid_convergence.png`)
+
+| Grid Resolution | $\Delta x/L_0$ | $(\Delta x/L_0)^2$ | Steps ($T=20.0$) | Cells/$\lambda_{\mathrm{eff}}$ | $m_{\mathrm{crit}}^{\mathrm{trefoil}}$ | $m_{\mathrm{crit}}^{\mathrm{N12\_R200}}$ | $\Delta m_{\mathrm{crit}}$ | Reduction |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **$64^3$** | 0.2000 | 0.0400 | 250 | 6.28 | 0.3093 | 0.1614 | 0.1479 | $-47.8\%$ |
+| **$96^3$** | 0.1333 | 0.0178 | 375 | 9.42 | 0.3262 | 0.1663 | 0.1599 | $-49.0\%$ |
+| **$128^3$** | 0.1000 | 0.0100 | 500 | 12.57 | 0.3322 | 0.1681 | 0.1641 | $-49.4\%$ |
+| **Richardson $\mathcal{O}(\Delta x^2)$ ($\Delta x \to 0$)** | **0** | **0** | $\infty$ | $\infty$ | **0.3399** | **0.1705** | **0.1693** | **$-49.8\%$** |
+
+*(Note: The $64^3$ convergence harness extracts $m_{\mathrm{crit}}^{\mathrm{N12\_R200}} = 0.1614$ at exact $t = 20.0000\,L_0/c$ over the tight bracket $m \in \{0.13, 0.155, 0.18\}$, compared with $0.155$ in the broader 5-configuration sweep sampled at step $249$, $t = 19.92\,L_0/c$, over $m \in \{0.00, 0.12, 0.18, \dots\}$.)*
+
+- **Asymptotic $\mathcal{O}(\Delta x^2)$ Convergence & Physical Robustness**: Both geometries converge monotonically along clean straight lines in $(\Delta x/L_0)^2$ with observed convergence order **$p_{\mathrm{obs}} \approx 2.0$** ($p_{\mathrm{obs}} = 1.96$ for Trefoil, $1.87$ for `N12_R200`, and $2.00$ for $\Delta m_{\mathrm{crit}}$), ruling out coarse-grid numerical dispersion artifacts. As $\Delta x \to 0$, reduced Yee phase-velocity error actually *widens* the advantage of the super-light-line anapole from $\Delta m_{\mathrm{crit}} = 0.1479$ ($-47.8\%$ at $64^3$) to the continuum limit **$\Delta m_{\mathrm{crit}}(\Delta x \to 0) = 0.1693$ ($-49.8\%$ reduction)**, establishing $m_{\mathrm{crit}}^{\mathrm{N12\_R200}} = 0.1705$ vs. $m_{\mathrm{crit}}^{\mathrm{trefoil}} = 0.3399$ (and closing $60\%$ of the open-slab leakage gap toward the bulk $4\times 4$ Floquet floor $m_{\mathrm{bulk}} = 0.0583$).
+- **Open Question**: Because residual losses in `N12_R200` are now predominantly lateral ($87\%$ lateral vs. $13\%$ axial), can pairing the super-light-line toroidal anapole with a radial photonic-bandgap ring or high-index whispering-gallery cladding push the open-slab parametric gain threshold even closer to the bulk $4\times 4$ Floquet floor $m_{\mathrm{bulk}} = 0.0583$?
+
 
 
 

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "em-topology-lab"
+version = "1.3.0"
+description = "Symbolic and 3D Yee FDTD Exploration of Electromagnetic Torus Knots, Photonic Time-Crystal Slabs, and Quantum Sensor Coupling"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+authors = [
+    { name = "Seraye12" },
+]
+keywords = [
+    "electromagnetic topology",
+    "hopfion",
+    "torus knots",
+    "anapole",
+    "photonic time crystals",
+    "FDTD",
+    "Yee lattice",
+    "magnetic helicity",
+    "quantum energy teleportation",
+    "quantum sensing",
+    "SymPy",
+]
+dependencies = [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "matplotlib==3.11.2",
+    "sympy==1.14.0",
+    "mpmath==1.3.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

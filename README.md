@@ -10,17 +10,25 @@
 
 ## Overview
 
-`em-topology-lab` is a self-contained computational physics laboratory of nine standalone, importable Python modules organized into two research tracks—**Electromagnetic Topology & Photonic Time Crystals** (`src/topology_ptc/`) and **Quantum Sensing, Superconducting Junctions & Gravity/QET** (`src/quantum_sensing/`).
+`em-topology-lab` is a self-contained computational physics laboratory of eleven standalone, importable Python modules organized into two research tracks—**Electromagnetic Topology & Photonic Time Crystals** (`src/topology_ptc/`) and **Quantum Sensing, Superconducting Junctions & Gravity/QET** (`src/quantum_sensing/`).
 
 Every module enforces a strict two-tier verification discipline (documented in `.clinerules` and [`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)):
 1. **Symbolic verification in SymPy**: Every analytical derivation, vector-calculus identity, gauge relation, ODE/PDE reduction, transfer-matrix identity, and quantum operator commutator is reduced symbolically to exact `0` residuals.
 2. **Numerical conservation & benchmark audits**: Every CLI entry point runs an explicit conservation/invariant verification suite (exact discrete $\nabla_h\cdot\mathbf{B} = 0$, radiation-gauge tracking $\mathbf{B} = \nabla_h\times\mathbf{A}$, quadrature invariants, density-matrix physicality, unitarity, and published literature benchmark tables), prints a structured `PASS`/`FAIL` summary, and exits non-zero if any check fails.
 
-Full mathematical derivations, audited paper typo/constant corrections, and quantitative findings across Entries #1–#9 are recorded in **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)**.
+Full mathematical derivations, audited paper typo/constant corrections, and quantitative findings across Entries #1–#10 are recorded in **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)**.
 
 ---
 
 ## Visual Highlights
+
+### Super-Light-Line Toroidal Anapole Vortex Rings & 3-Level Grid-Convergence Audit (`v1.3.0`)
+
+![Super-Light-Line Toroidal Anapole PTC](figures/anapole_vortex_ring_ptc.png)
+
+![3-Level Yee-ADE Grid-Convergence Audit](figures/anapole_grid_convergence.png)
+
+*3D causal Drude–Lorentz Yee–ADE FDTD study (`src/topology_ptc/anapole_vortex_ring_ptc.py`, `src/topology_ptc/anapole_grid_convergence.py`) testing alternating $N$-vortex toroidal anapole rings ($M = N/2$, locked to $k_{\mathrm{eff}} = 5.000\,L_0^{-1}$) inside an open damped PTC slab ($\gamma/\omega_0 = 0.02$). Pushing the azimuthal wavenumber above the vacuum light line ($k_\phi = M/R_0 > k_{\mathrm{vac}} = 2.50\,L_0^{-1}$) suppresses lossless axial Poynting leakage **$10.4\times$** ($\Phi_z/U_0: 0.6338 \to 0.0610$) and cuts the $64^3$ parametric gain threshold by **$50.0\%$** ($m_{\mathrm{crit}}: 0.31 \to 0.155$). A 3-level ($64^3, 96^3, 128^3$) $\mathcal{O}(\Delta x^2)$ Richardson convergence audit ($p_{\mathrm{obs}} \approx 2.0$, exact $T = 20.0\,L_0/c$) proves continuum thresholds $m_{\mathrm{crit}}^{\mathrm{trefoil}} = 0.3399$ vs. $m_{\mathrm{crit}}^{\mathrm{N12\_R200}} = 0.1705$ ($\Delta m_{\mathrm{crit}} = 0.1693$, **$-49.8\%$ reduction**).*
 
 ### Higher-Order $(2,3)$ Trefoil Knot vs. $(1,1)$ Hopfion in Photonic Time-Crystal Slabs
 
@@ -38,7 +46,7 @@ Full mathematical derivations, audited paper typo/constant corrections, and quan
 
 ## Research Tracks & Verified Modules
 
-See **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)** for full analytical derivations, SymPy proofs, and quantitative tables for all nine entries.
+See **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)** for full analytical derivations, SymPy proofs, and quantitative tables for all ten entries.
 
 ### Track 1: Electromagnetic Topology & Photonic Time Crystals (`src/topology_ptc/`)
 
@@ -49,6 +57,8 @@ See **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)** for full analytical deriv
 | [#7](docs/LAB_NOTEBOOK.md#entry-7-spatial-symmetry-breaking-in-finite-ptc-slabs) | [`ptc_slab_experiment.py`](src/topology_ptc/ptc_slab_experiment.py) | Uniform PTC vs. finite-thickness PTC slabs ($z_{\mathrm{slab}} \in \{1.0, 2.0, 3.5\}\,L_0$) spatial symmetry-breaking comparison | 5/5 SymPy `0`; $\|\Delta\nabla_h\cdot\mathbf{B}\| = 4.75\times 10^{-14}$; peak $\chi_- = 18.10\%$ at $z_{\mathrm{slab}} = 2.0\,L_0$ | `python src/topology_ptc/ptc_slab_experiment.py` |
 | [#8](docs/LAB_NOTEBOOK.md#entry-8-trefoil-torus-knot-vs-hopfion-in-ptc-slabs) | [`torus_knot_ptc.py`](src/topology_ptc/torus_knot_ptc.py) | Higher-order $(2,3)$ trefoil knot ($\mathrm{Lk}=+6$) vs. $(1,1)$ hopfion ($\mathrm{Lk}=+1$) in uniform PTC & finite PTC slabs | 10/10 SymPy `0`; $\|\Delta\nabla_h\cdot\mathbf{B}\| = 3.4\times 10^{-14}$; $\mathrm{Lk}(2,3) = +6.00105$; inverted $\langle H_m/U\rangle$ `0.177 -> 0.313` | `python src/topology_ptc/torus_knot_ptc.py` |
 | [#9](docs/LAB_NOTEBOOK.md#entry-9-causal-dispersive-drude-lorentz-ptc-slab-for-a-trefoil-torus-knot) | [`torus_knot_causal_ptc.py`](src/topology_ptc/torus_knot_causal_ptc.py) | 3D Yee–ADE FDTD ($64^3$, 250 steps) of a $(2,3)$ trefoil knot in a causal dispersive & damped Drude–Lorentz PTC slab vs. instantaneous $\varepsilon(t)$ & $4\times 4$ Floquet map | 6/6 SymPy `0`; static PEC $\|\Delta U_{\mathrm{tot}}/U_0\| = 2.95\times 10^{-16}$; $\max\|\nabla_h\cdot\mathbf{B}\| = 8.17\times 10^{-13}$; finite-slab gain threshold $m \ge 0.31$ at $\gamma/\omega_0 = 0.02$ | `python src/topology_ptc/torus_knot_causal_ptc.py` |
+| [#10](docs/LAB_NOTEBOOK.md#entry-10-super-light-line-toroidal-anapole-vortex-rings-and-3-level-grid-convergence-audit) | [`anapole_vortex_ring_ptc.py`](src/topology_ptc/anapole_vortex_ring_ptc.py) | 5-config ($64^3$, 250 steps) super-light-line alternating $N$-vortex toroidal anapole sweep ($k_\phi = M/R_0$ vs. $k_{\mathrm{vac}} = 2.50\,L_0^{-1}$) in open causal Drude–Lorentz PTC slab | 4/4 SymPy `0`; $\max\|\nabla_h\cdot\mathbf{B}\| = 3.6\times 10^{-14}$; $10.4\times$ axial leakage suppression ($\Phi_z/U_0: 0.6338 \to 0.0610$); $50.0\%$ raw $m_{\mathrm{crit}}$ reduction ($0.31 \to 0.155$) | `python src/topology_ptc/anapole_vortex_ring_ptc.py` |
+| [#10](docs/LAB_NOTEBOOK.md#entry-10-super-light-line-toroidal-anapole-vortex-rings-and-3-level-grid-convergence-audit) | [`anapole_grid_convergence.py`](src/topology_ptc/anapole_grid_convergence.py) | 3-level ($64^3, 96^3, 128^3$) $\mathcal{O}(\Delta x^2)$ Richardson grid-convergence audit ($L=12.8\,L_0, S=0.40, T=20.0\,L_0/c$) comparing `N12_R200` anapole vs. $(2,3)$ trefoil | 6/6 SymPy `0`; $\max\|\nabla_h\cdot\mathbf{B}\| = 1.2\times 10^{-13}$; $p_{\mathrm{obs}} \approx 2.0$; continuum $m_{\mathrm{crit}}^{\mathrm{trefoil}} = 0.3399$ vs. $m_{\mathrm{crit}}^{\mathrm{N12\_R200}} = 0.1705$ ($\Delta m_{\mathrm{crit}} = 0.1693$, **$-49.8\%$**) | `python src/topology_ptc/anapole_grid_convergence.py` |
 
 ### Track 2: Quantum Sensing, Superconducting Junctions & Gravity/QET (`src/quantum_sensing/`)
 
@@ -71,7 +81,9 @@ em-topology-lab/
 │   │   ├── hopfion_fdtd.py             # 3D Yee FDTD hopfion in vacuum & uniform PTC
 │   │   ├── ptc_slab_experiment.py      # Uniform PTC vs. finite-thickness PTC slabs
 │   │   ├── torus_knot_ptc.py           # (2,3) trefoil knot vs. (1,1) hopfion in PTC slabs
-│   │   └── torus_knot_causal_ptc.py    # (2,3) trefoil knot in a causal Drude-Lorentz ADE PTC slab
+│   │   ├── torus_knot_causal_ptc.py    # (2,3) trefoil knot in a causal Drude-Lorentz ADE PTC slab
+│   │   ├── anapole_vortex_ring_ptc.py  # Super-light-line alternating N-vortex toroidal anapole sweep
+│   │   └── anapole_grid_convergence.py # 3-level (64^3, 96^3, 128^3) O(dx^2) Richardson convergence audit
 │   └── quantum_sensing/                # Track 2: Quantum sensing, superconducting junctions & QET
 │       ├── qet_storage_sim.py          # 3-qubit Quantum Energy Teleportation & storage
 │       ├── josephson_quadrupole.py     # Superconducting tunnel junction & quadrupole A-modulation
@@ -79,8 +91,9 @@ em-topology-lab/
 │       └── acrsa_sec_sim.py            # ACRSA triplet spin-electric coupling & hopfion sensing
 ├── docs/
 │   └── LAB_NOTEBOOK.md                 # Full derivations, audited paper corrections & verification logs
-├── figures/                            # Headless Matplotlib (Agg) output PNGs for all 9 modules
+├── figures/                            # Headless Matplotlib (Agg) output PNGs for all 11 modules
 ├── papers/                             # Local reference directory (third-party PDFs excluded via .gitignore)
+├── pyproject.toml                      # PEP 621 package metadata (v1.3.0)
 ├── requirements.txt                    # Exact pinned dependencies from Python 3.12.10 .venv
 ├── .zenodo.json                        # Zenodo software archive metadata
 ├── CITATION.cff                        # Citation File Format (CFF 1.2.0) metadata
@@ -111,6 +124,8 @@ python src/topology_ptc/hopfion_fdtd.py
 python src/topology_ptc/ptc_slab_experiment.py
 python src/topology_ptc/torus_knot_ptc.py
 python src/topology_ptc/torus_knot_causal_ptc.py
+python src/topology_ptc/anapole_vortex_ring_ptc.py
+python src/topology_ptc/anapole_grid_convergence.py   # Full 64^3/96^3/128^3 audit (~30 min); use --levels 64 for fast check
 
 # Track 2: Quantum Sensing, Superconducting Junctions & Gravity/QET
 python src/quantum_sensing/qet_storage_sim.py
@@ -121,35 +136,39 @@ python src/quantum_sensing/acrsa_sec_sim.py
 
 ### 3. Optional CLI flags for 3D Yee FDTD modules
 
-The four 3D FDTD modules support CLI flags for fast coarse-grid verification or serial debugging:
+The 3D FDTD modules support CLI flags for fast coarse-grid verification or serial debugging:
 
 ```bash
 python src/topology_ptc/hopfion_fdtd.py --grid 32 --steps 60 --ptc-mode ptc_full
 python src/topology_ptc/ptc_slab_experiment.py --grid 32 --steps 60 --serial
 python src/topology_ptc/torus_knot_ptc.py --grid 32 --steps 60 --serial
 python src/topology_ptc/torus_knot_causal_ptc.py --grid 32 --steps 80 --serial
+python src/topology_ptc/anapole_vortex_ring_ptc.py --n-cells 32 --n-steps 80 --no-parallel
+python src/topology_ptc/anapole_grid_convergence.py --levels 64
 ```
 
-### 4. Run the full 9-module verification suite (PowerShell)
+### 4. Run the full 11-module verification suite (PowerShell)
 
 ```powershell
 $scripts = @(
-    'src/topology_ptc/hopfion_potentials.py',
-    'src/topology_ptc/hopfion_fdtd.py',
-    'src/topology_ptc/ptc_slab_experiment.py',
-    'src/topology_ptc/torus_knot_ptc.py',
-    'src/topology_ptc/torus_knot_causal_ptc.py',
-    'src/quantum_sensing/qet_storage_sim.py',
-    'src/quantum_sensing/josephson_quadrupole.py',
-    'src/quantum_sensing/gw_layered_mirror.py',
-    'src/quantum_sensing/acrsa_sec_sim.py'
+    @('src/topology_ptc/hopfion_potentials.py'),
+    @('src/topology_ptc/hopfion_fdtd.py'),
+    @('src/topology_ptc/ptc_slab_experiment.py'),
+    @('src/topology_ptc/torus_knot_ptc.py'),
+    @('src/topology_ptc/torus_knot_causal_ptc.py'),
+    @('src/topology_ptc/anapole_vortex_ring_ptc.py'),
+    @('src/topology_ptc/anapole_grid_convergence.py', '--levels', '64'),
+    @('src/quantum_sensing/qet_storage_sim.py'),
+    @('src/quantum_sensing/josephson_quadrupole.py'),
+    @('src/quantum_sensing/gw_layered_mirror.py'),
+    @('src/quantum_sensing/acrsa_sec_sim.py')
 )
-foreach ($s in $scripts) {
-    Write-Host "`n>>> Running $s ..." -ForegroundColor Cyan
-    & '.\.venv\Scripts\python.exe' $s
-    if ($LASTEXITCODE -ne 0) { throw "Verification FAILED in $s (exit code $LASTEXITCODE)" }
+foreach ($cmd in $scripts) {
+    Write-Host "`n>>> Running $($cmd -join ' ') ..." -ForegroundColor Cyan
+    & '.\.venv\Scripts\python.exe' @cmd
+    if ($LASTEXITCODE -ne 0) { throw "Verification FAILED in $($cmd[0]) (exit code $LASTEXITCODE)" }
 }
-Write-Host "`nAll 9 verification suites completed with exit code 0." -ForegroundColor Green
+Write-Host "`nAll 11 verification suites completed with exit code 0." -ForegroundColor Green
 ```
 
 
@@ -208,6 +227,9 @@ Third-party PDFs are **not redistributed** in this public repository (excluded v
 - **E. Lustig, Y. Sharabi & M. Segev (2018)**, *Topological aspects of photonic time crystals*, Optica **5**, 1390–1395. DOI: [`10.1364/OPTICA.5.001390`](https://doi.org/10.1364/OPTICA.5.001390)
 - **D. M. Solís, R. Kastner & N. Engheta (2021)**, *Time-varying materials in the presence of dispersion: plane-wave propagation in a Lorentzian medium with temporal discontinuity*, Photonics Res. **9**, 1842–1853. DOI: [`10.1364/PRJ.427368`](https://doi.org/10.1364/PRJ.427368)
 - **M. Lyubarov, Y. Lumer, A. Dikopoltsev, E. Lustig, Y. Sharabi & M. Segev (2022)**, *Amplified emission and lasing in photonic time crystals*, Science **377**, 425–428. DOI: [`10.1126/science.abo3324`](https://doi.org/10.1126/science.abo3324)
+- **A. E. Miroshnichenko et al. (2015)**, *Nonradiating anapole modes in dielectric nanoparticles*, Nat. Commun. **6**, 8069. DOI: [`10.1038/ncomms9069`](https://doi.org/10.1038/ncomms9069)
+- **N. Papasimakis, V. A. Fedotov, V. Savinov, T. A. Raybould & N. I. Zheludev (2016)**, *Electromagnetic toroidal excitations in matter and free space*, Nat. Mater. **15**, 263–271. DOI: [`10.1038/nmat4563`](https://doi.org/10.1038/nmat4563)
+- **L. F. Richardson (1911)**, *The approximate arithmetical solution by finite differences of physical problems involving differential equations*, Phil. Trans. R. Soc. Lond. A **210**, 307–357. DOI: [`10.1098/rsta.1911.0009`](https://doi.org/10.1098/rsta.1911.0009)
 
 ---
 
