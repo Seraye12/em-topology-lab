@@ -1,0 +1,25 @@
+# em-topology-lab Workspace Rules (.clinerules)
+
+## 1. Mandatory Symbolic & Numerical Verification
+- Every analytical derivation, vector calculus identity, gauge relation, ODE/PDE reduction, or quantum operator identity MUST be verified symbolically in **SymPy** (reducing residuals to exact `0`) before trusting or reporting any result.
+- Every symbolic result MUST be cross-checked numerically in **Python** (`numpy` / `scipy`) against exact analytical formulas, high-precision quadrature, or published benchmark tables (e.g., Table I of `papers/Extracting and Storing Energy From a Quasi-Vacuum on a Quantum Computer.pdf`).
+- Never rely on unchecked hand algebra, assumed sign conventions, or unverified trigonometric/gate reductions. Use explicit programmatic `assert` / `np.allclose` checks with documented tolerances.
+
+## 2. Explicit Conservation & Invariant Checks in Every Script
+- Every physics simulation script MUST implement an explicit `verify_conservation(...)` (or `run_verification_suite(...)`) routine that computes, prints, and asserts all relevant physical conservation laws and mathematical invariants, including as applicable:
+  - **Electromagnetism / Field Topology**: gauge conditions ($\nabla \cdot \mathbf{A} = 0$, $\Phi = 0$), Maxwell's equations ($\nabla \cdot \mathbf{B} = 0$, $\nabla \cdot \mathbf{E} = 0$, Faraday & Ampère–Maxwell laws), null-field invariants ($\mathbf{E} \cdot \mathbf{B} = 0$, $|\mathbf{E}|^2 - |\mathbf{B}|^2 = 0$), and time-invariance of magnetic/electric helicity $H_m(t), H_e(t)$ and total field energy $U(t)$.
+  - **Superconducting Tunnel Junction Dynamics**: charge and mass conservation ($\rho_1(t) + \rho_2(t) = 2\rho_0$, $\dot{\rho}_1 + \dot{\rho}_2 = 0$), two-level Hamiltonian invariance ($dE_{\mathrm{2LS}}/dt = 0$ for static bias/potential), and analytical vs. numerical trajectory agreement.
+  - **Quantum Information / QET Protocols**: density-matrix physicality ($\mathrm{Tr}\,\rho = 1$, Hermiticity $\rho = \rho^\dagger$, positive semidefiniteness $\lambda_{\min}(\rho) \ge 0$), commutator preservation ($[M_i, H_V] = 0$), Strong Local Passivity (SLP) verification, global energy conservation across conditional pulses ($\Delta E_{\mathrm{pulse}} = 0$), and no-free-energy bounds ($\Delta E_C \le \Delta E_A$).
+- Every script's CLI entry point MUST output a structured PASS/FAIL verification summary and terminate with a non-zero exit code if any symbolic or numerical conservation check fails.
+
+## 3. Units, Conventions & Paper Provenance
+- Every module docstring MUST declare:
+  1. The exact unit system (SI, natural units $c = \varepsilon_0 = \mu_0 = 1$, or dimensionless units).
+  2. All sign, gauge, metric, and quantum-gate conventions (e.g., $R_y(\alpha) = \exp(-i\alpha\sigma_y/2)$).
+  3. Exact equation, figure, and table citations to the source papers in `papers/`.
+
+## 4. Environment & Modular Architecture
+- Execute and validate all scripts using the workspace virtual environment:
+  `c:\Users\Kaleb\em-topology-lab\.venv\Scripts\python.exe`
+- Keep physics kernels as pure, importable functions separated from plotting and `main()` CLI execution so modules can be tested and composed cleanly.
+- Use the headless Matplotlib `Agg` backend for figure generation and save plots under `figures/` without blocking CLI execution.

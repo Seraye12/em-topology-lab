@@ -1,0 +1,174 @@
+cff-version: 1.2.0
+type: software
+message: "If you use this software, symbolic verification suites, or numerical benchmarks, please cite it using the metadata below."
+title: "em-topology-lab: Symbolic and 3D Yee FDTD Exploration of Electromagnetic Torus Knots, Photonic Time-Crystal Slabs, and Quantum Sensor Coupling"
+version: "0.1.0"
+date-released: "2026-12-07"
+license: MIT
+# Replace the placeholder creator entry below with personal name / ORCID before public Zenodo release if desired.
+authors:
+  - name: "Seraye12"
+abstract: >-
+  A verified computational physics laboratory of eight Python modules combining
+  exact-zero SymPy symbolic proofs with programmatic numerical conservation and
+  benchmark suites. Covers closed-form radiation-gauge (1,1) Ranada hopfions and
+  higher-order (p,q) Bateman-Ranada torus knots, 3D staggered Yee FDTD evolution
+  in uniform and finite-thickness Photonic Time Crystal (PTC) slabs, nonlinear
+  superconducting tunnel-junction quadrupole A-modulation, layered gravitational-wave
+  mirror SU(1,1) transfer matrices, 3-qubit Quantum Energy Teleportation (QET) and
+  storage, and ACRSA charge-transfer triplet spin-electric quantum sensing of
+  hopfion fields. Code, symbolic proofs, and numerical verification harnesses were
+  generated and audited via AI-assisted workflows from curated open-access literature.
+keywords:
+  - electromagnetic topology
+  - hopfion
+  - torus knots
+  - trefoil knot
+  - photonic time crystals
+  - FDTD
+  - Yee lattice
+  - magnetic helicity
+  - quantum energy teleportation
+  - spin-electric coupling
+  - quantum sensing
+  - superconducting tunnel junctions
+  - gravitational wave reflection
+  - SymPy
+  - computational physics
+references:
+  - type: article
+    title: "Mass Oscillations in Superconducting Junctions for Gravitational Wave Emission and Detection"
+    authors:
+      - family-names: Atanasov
+        given-names: Victor
+      - family-names: Saxena
+        given-names: Avadh
+    year: 2024
+    doi: "10.48550/arXiv.2307.00503"
+    url: "https://arxiv.org/abs/2307.00503"
+    identifiers:
+      - type: other
+        value: "arXiv:2307.00503v2"
+  - type: article
+    title: "Space-Time Hopfion Crystals"
+    authors:
+      - family-names: Lin
+        given-names: Wenbo
+      - family-names: Mata-Cervera
+        given-names: Nilo
+      - family-names: Ota
+        given-names: Yasutomo
+      - family-names: Shen
+        given-names: Yijie
+      - family-names: Iwamoto
+        given-names: Satoshi
+    year: 2024
+    doi: "10.48550/arXiv.2406.06096"
+    url: "https://arxiv.org/abs/2406.06096"
+    identifiers:
+      - type: other
+        value: "arXiv:2406.06096v1"
+  - type: article
+    title: "Extracting and Storing Energy From a Quasi-Vacuum on a Quantum Computer"
+    authors:
+      - family-names: Xie
+        given-names: Songbo
+      - family-names: Sajjan
+        given-names: Manas
+      - family-names: Kais
+        given-names: Sabre
+    year: 2024
+    doi: "10.48550/arXiv.2409.03973"
+    url: "https://arxiv.org/abs/2409.03973"
+    identifiers:
+      - type: other
+        value: "arXiv:2409.03973v1"
+  - type: article
+    title: "Gravitational Waves beyond the Linear Approximation and Gravitational Wave Reflection"
+    authors:
+      - family-names: Atanasov
+        given-names: Victor
+      - family-names: Saxena
+        given-names: Avadh
+    year: 2025
+    doi: "10.48550/arXiv.2502.01687"
+    url: "https://arxiv.org/abs/2502.01687"
+    identifiers:
+      - type: other
+        value: "arXiv:2502.01687v2"
+  - type: article
+    title: "Electric-field Quantum Sensing Exploiting a Photogenerated Charge-transfer Triplet State in an Organic Molecule"
+    authors:
+      - family-names: Fontana
+        given-names: Niccolo
+      - family-names: Vaganov
+        given-names: Mikhail V.
+      - family-names: Moise
+        given-names: Gabriel
+      - family-names: Myers
+        given-names: William K.
+      - family-names: Peng
+        given-names: Kun
+      - family-names: Ardavan
+        given-names: Arzhang
+      - family-names: Liu
+        given-names: Junjie
+    year: 2025
+    doi: "10.48550/arXiv.2506.19640"
+    url: "https://arxiv.org/abs/2506.19640"
+    identifiers:
+      - type: other
+        value: "arXiv:2506.19640v2"
+  - type: article
+    title: "About Time: Observation of Time-Reflection at Optical Frequencies"
+    authors:
+      - family-names: Segal
+        given-names: Ohad
+      - family-names: Konforty
+        given-names: Noa
+      - family-names: Schiller
+        given-names: Oded
+      - family-names: Tolchin
+        given-names: Maxwell J.
+      - family-names: Yasniger
+        given-names: Tony
+      - family-names: Birk
+        given-names: Michael
+      - family-names: Palatnik
+        given-names: Alexander
+      - family-names: Saha
+        given-names: Soham
+      - family-names: Sidorenko
+        given-names: Pavel
+      - family-names: Maria
+        given-names: Jon-Paul
+      - family-names: Plotnik
+        given-names: Yonatan
+      - family-names: Segev
+        given-names: Mordechai
+    year: 2026
+    doi: "10.48550/arXiv.2605.15632"
+    url: "https://arxiv.org/abs/2605.15632"
+    identifiers:
+      - type: other
+        value: "arXiv:2605.15632v1"
+  - type: article
+    title: "Tying Knots in Light Fields"
+    authors:
+      - family-names: Kedia
+        given-names: Hridesh
+      - family-names: Bialynicki-Birula
+        given-names: Iwo
+      - family-names: Peralta-Salas
+        given-names: Daniel
+      - family-names: Irvine
+        given-names: William T. M.
+    year: 2013
+    journal: "Physical Review Letters"
+    volume: 111
+    issue: 15
+    doi: "10.1103/PhysRevLett.111.150404"
+    url: "https://arxiv.org/abs/1302.0342"
+    identifiers:
+      - type: other
+        value: "arXiv:1302.0342"
