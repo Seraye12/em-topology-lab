@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.YOUR_DOI_NUMBER.svg)](https://doi.org/10.5281/zenodo.YOUR_DOI_NUMBER)
+
 # em-topology-lab
 
 **Symbolic and 3D Yee FDTD Exploration of Electromagnetic Torus Knots, Photonic Time-Crystal Slabs, and Quantum Sensor Coupling**
