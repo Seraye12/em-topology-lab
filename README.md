@@ -10,17 +10,17 @@
 
 ## Overview
 
-`em-topology-lab` is a self-contained computational physics laboratory of fourteen standalone, importable Python modules organized into two research tracks—**Electromagnetic Topology & Photonic Time Crystals** (`src/topology_ptc/`) and **Quantum Sensing, Superconducting Junctions & Gravity/QET** (`src/quantum_sensing/`).
+`em-topology-lab` is a self-contained computational physics laboratory of fifteen standalone, importable Python modules organized into two research tracks—**Electromagnetic Topology & Photonic Time Crystals** (`src/topology_ptc/`) and **Quantum Sensing, Superconducting Junctions & Gravity/QET** (`src/quantum_sensing/`).
 
 Every module enforces a strict two-tier verification discipline (documented in `.clinerules` and [`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)):
 1. **Symbolic verification in SymPy**: Every analytical derivation, vector-calculus identity, gauge relation, ODE/PDE reduction, transfer-matrix identity, and quantum operator commutator is reduced symbolically to exact `0` residuals.
 2. **Numerical conservation & benchmark audits**: Every CLI entry point runs an explicit conservation/invariant verification suite (exact discrete $\nabla_h\cdot\mathbf{B} = 0$, radiation-gauge tracking $\mathbf{B} = \nabla_h\times\mathbf{A}$, quadrature invariants, density-matrix physicality, unitarity, and published literature benchmark tables), prints a structured `PASS`/`FAIL` summary, and exits non-zero if any check fails.
 
-Full mathematical derivations, audited paper typo/constant corrections, and quantitative findings across Entries #1–#12 are recorded in **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)**.
+Full mathematical derivations, audited paper typo/constant corrections, and quantitative findings across Entries #1–#13 are recorded in **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)**.
 
 ---
 
-## `v1.4.0` Capstone Headline Results
+## `v1.5.0` Capstone Headline Results
 
 | Milestone | Module(s) | Key Continuum / Saturated Quantitative Result | Verified Residual |
 |---|---|---|---|
@@ -28,10 +28,17 @@ Full mathematical derivations, audited paper typo/constant corrections, and quan
 | **Super-Light-Line Toroidal Anapole (`N12_R200`)** | `anapole_vortex_ring_ptc.py`, `anapole_grid_convergence.py` | $10.4\times$ axial leakage suppression ($\Phi_z/U_0: 0.6338 \to 0.0610$); continuum $m_{\mathrm{crit}} = 0.1705$ (**$-49.8\%$** vs. trefoil) | 10/10 SymPy `0`; parity `0.00e+00`; $\max\|\nabla_h\cdot\mathbf{B}\| \le 1.2\times 10^{-13}$ |
 | **Concentric Radial Bragg Cavity (`d55_G065`)** | `anapole_radial_bragg.py`, `anapole_radial_bragg_convergence.py` | $\partial_\phi\varepsilon = 0$ DBR ($G_r = 6.5\,L_0^{-1}, \delta_{\mathrm{DBR}} = 0.55$): **$-19.2\%$ continuum lateral leakage**, $\Delta m_{\mathrm{crit}}(\Delta x\to 0) = +0.0102$ ($m_{\mathrm{crit}}: 0.1707 \to \mathbf{0.1605}$, **$52.8\%$ cumulative reduction** vs. trefoil) | 11/11 SymPy `0`; parity `0.00e+00`; $\max\|\nabla_h\cdot\mathbf{B}\| = 1.2\times 10^{-14}$, $\max\|\nabla_h^*\cdot\mathbf{D}\| = 2.5\times 10^{-14}$ |
 | **Causal Nonlinear Saturation & Beltrami Relaxation** | `anapole_nonlinear_saturation.py` | Over $T = 50.0\,L_0/c$: Model A **$37\times$ amplitude clamping**; `dbr_modA_m24` **$98.62\%$ mode-locked steady state**; Model B Kerr/Duffing **Taylor–Beltrami relaxation to $\mathcal{B}_{\mathrm{align}} = 0.809$** | 4/4 SymPy `0`; parity `0.00e+00`; exact discrete Poynting balance **$6.32\times 10^{-16}$** |
+| **Driven Toroidal Flux Anapole Quantum AB Transducer (`T00_dbr_m35`)** | `toroidal_ab_transducer.py` | Axisymmetric ($M=0$) toroidal flux anapole (`T00`) + radial DBR (`d55_G050`) + Model A concentrates **79.2%** (**91.2%** linear) of poloidal holonomy on its exact $\mathbf{B}(0,0,z,t)=0$ axis ($\|\mathbf{B}(0)\|_{\max} = 5.72\times 10^{-16}$): **99.99%** AB fringe swing (**99.90%** Rich. continuum), $\mathrm{AB}/L(R=0) = 2.22\times 10^{15}$ (**90.5** continuum at $R \le 0.2\,L_0$; **53.4** at $R \le 0.4\,L_0$), and **$r = 0.9999$** Track 2 Josephson quadrupole envelope modulation | 7/7 SymPy `0`; disk quad `5.55e-16`; Stokes $\le$ `3.3e-16`; Poynting $\le$ `7.3e-16`; MassErr $\le$ `2.2e-15` |
 
 ---
 
 ## Visual Highlights
+
+### Driven Toroidal Flux Anapole Quantum Aharonov–Bohm Transducer (`v1.5.0`)
+
+![Driven Toroidal Flux Anapole Quantum AB Transducer](figures/toroidal_ab_transducer.png)
+
+*Entry #13 Track 1 $\to$ Track 2 bridge study (`src/topology_ptc/toroidal_ab_transducer.py`). An axisymmetric ($M=0$) toroidal flux anapole (`T00`) paired with a concentric radial DBR (`d55_G050`) and Model A causal pump depletion concentrates **79.2%** (**91.2%** linear) of its poloidal vector-potential holonomy along its exact $\mathbf{B}(0,0,z,t)=0$ central bore ($\|\mathbf{B}(0)\|_{\max} = 5.72\times 10^{-16}$). This yields a **99.99%** dynamic Aharonov–Bohm fringe swing (**99.90%** Richardson continuum), $\mathrm{AB}/L(R=0) = 2.22\times 10^{15}$ (**90.5** continuum at $R \le 0.2\,L_0$; **53.4** at $R \le 0.4\,L_0$), and **$r = 0.9999$** Track 2 Josephson quadrupole envelope modulation.*
 
 ### Concentric Radial Bragg Cavity, 3-Level Continuum Convergence & Nonlinear Helical Self-Organization (`v1.4.0`)
 
@@ -67,7 +74,7 @@ Full mathematical derivations, audited paper typo/constant corrections, and quan
 
 ## Research Tracks & Verified Modules
 
-See **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)** for full analytical derivations, SymPy proofs, and quantitative tables for all twelve entries.
+See **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)** for full analytical derivations, SymPy proofs, and quantitative tables for all thirteen entries.
 
 ### Track 1: Electromagnetic Topology & Photonic Time Crystals (`src/topology_ptc/`)
 
@@ -83,6 +90,7 @@ See **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)** for full analytical deriv
 | [#11](docs/LAB_NOTEBOOK.md#entry-11-concentric-radial-bragg-anapole-cavity-and-3-level-continuum-convergence) | [`anapole_radial_bragg.py`](src/topology_ptc/anapole_radial_bragg.py) | Symmetry-preserving ($\partial_\phi\varepsilon = 0$) concentric radial Bragg cavity two-stage pitch & contrast sweep ($64^3$, 250 steps) around `N12_R200` | 3/3 SymPy `0`; parity `0.00e+00`; $\max\|\nabla_h\cdot\mathbf{B}\| = 5.1\times 10^{-15}$; `d55_G065` ($G_r=6.5$) cuts $64^3$ lateral leakage $-22.3\%$ ($m_{\mathrm{crit}}: 0.1572 \to 0.1403$) | `python src/topology_ptc/anapole_radial_bragg.py` |
 | [#11](docs/LAB_NOTEBOOK.md#entry-11-concentric-radial-bragg-anapole-cavity-and-3-level-continuum-convergence) | [`anapole_radial_bragg_convergence.py`](src/topology_ptc/anapole_radial_bragg_convergence.py) | 3-level ($64^3, 96^3, 128^3$) $\mathcal{O}(\Delta x^2)$ continuum convergence audit comparing unpatterned `N12_R200` vs. radial DBR `d55_G065` at exact $T=20.0\,L_0/c$ | 8/8 SymPy `0`; $\max\|\nabla_h\cdot\mathbf{B}\| = 1.2\times 10^{-14}$; $-19.2\%$ continuum lateral leakage; $\Delta m_{\mathrm{crit}}(\Delta x\to 0) = +0.0102$ ($0.1707 \to 0.1605$, **$-52.8\%$** vs. trefoil) | `python src/topology_ptc/anapole_radial_bragg_convergence.py` |
 | [#12](docs/LAB_NOTEBOOK.md#entry-12-causal-nonlinear-saturation-and-helical-self-organization-of-the-super-light-line-anapole) | [`anapole_nonlinear_saturation.py`](src/topology_ptc/anapole_nonlinear_saturation.py) | Causal nonlinear ADE saturation (Model A pump depletion & Model B Kerr/Duffing detuning) & helical self-organization of `N12_R200` over $T = 50.0\,L_0/c$ ($64^3$, 625 steps) | 4/4 SymPy `0`; parity `0.00e+00`; Poynting err $6.32\times 10^{-16}$; Model A $37\times$ clamping; `dbr_modA_m24` $98.62\%$ mode-locked; Model B $\mathcal{B}_{\mathrm{align}} = 0.809$ | `python src/topology_ptc/anapole_nonlinear_saturation.py` |
+| [#13](docs/LAB_NOTEBOOK.md#entry-13-driven-toroidal-flux-anapole-quantum-aharonov-bohm-transducer) | [`toroidal_ab_transducer.py`](src/topology_ptc/toroidal_ab_transducer.py) | Driven Toroidal Flux Anapole Quantum AB Transducer — axisymmetric ($M=0$) toroidal flux anapole (`T00`) + radial DBR (`d55_G050`) + Model A saturation with dynamic AB interferometer & Track 2 Josephson quadrupole readout | 7/7 SymPy `0`; disk quad `5.55e-16`; Stokes $\le$ `3.3e-16`; Poynting $\le$ `7.3e-16`; MassErr $\le$ `2.2e-15`; concentrates 79.2% (91.2% linear) of poloidal holonomy on exact $\mathbf{B}(0,0,z,t)=0$ axis ($\|\mathbf{B}(0)\|_{\max} = 5.72\times 10^{-16}$); 99.99% AB fringe swing (99.90% Rich. continuum); $\mathrm{AB}/L(R=0) = 2.22\times 10^{15}$ (90.5 continuum at $R \le 0.2\,L_0$; 53.4 at $R \le 0.4\,L_0$); $r = 0.9999$ Track 2 Josephson quadrupole envelope modulation | `.venv\Scripts\python.exe src/topology_ptc/toroidal_ab_transducer.py` |
 
 ### Track 2: Quantum Sensing, Superconducting Junctions & Gravity/QET (`src/quantum_sensing/`)
 
@@ -110,7 +118,8 @@ em-topology-lab/
 │   │   ├── anapole_grid_convergence.py         # 3-level (64^3, 96^3, 128^3) O(dx^2) Richardson convergence audit
 │   │   ├── anapole_radial_bragg.py             # Symmetry-preserving concentric radial Bragg anapole cavity sweep
 │   │   ├── anapole_radial_bragg_convergence.py # 3-level (64^3, 96^3, 128^3) radial Bragg continuum convergence
-│   │   └── anapole_nonlinear_saturation.py     # Causal nonlinear saturation & Taylor-Beltrami self-organization
+│   │   ├── anapole_nonlinear_saturation.py     # Causal nonlinear saturation & Taylor-Beltrami self-organization
+│   │   └── toroidal_ab_transducer.py           # Driven toroidal flux anapole quantum AB & Josephson transducer
 │   └── quantum_sensing/                        # Track 2: Quantum sensing, superconducting junctions & QET
 │       ├── qet_storage_sim.py                  # 3-qubit Quantum Energy Teleportation & storage
 │       ├── josephson_quadrupole.py             # Superconducting tunnel junction & quadrupole A-modulation
@@ -118,7 +127,8 @@ em-topology-lab/
 │       └── acrsa_sec_sim.py                    # ACRSA triplet spin-electric coupling & hopfion sensing
 ├── docs/
 │   └── LAB_NOTEBOOK.md                         # Full derivations, audited paper corrections & verification logs
-├── figures/                                    # Headless Matplotlib (Agg) output PNGs for all 14 modules
+├── figures/                                    # Headless Matplotlib (Agg) output PNGs for all 15 modules
+│   └── toroidal_ab_transducer.png              # Entry #13 toroidal flux anapole quantum AB transducer figure (plus 14 module PNGs)
 ├── papers/                                     # Local reference directory (third-party PDFs excluded via .gitignore)
 ├── pyproject.toml                              # PEP 621 package metadata (v1.4.0)
 ├── requirements.txt                    # Exact pinned dependencies from Python 3.12.10 .venv
@@ -156,6 +166,7 @@ python src/topology_ptc/anapole_grid_convergence.py   # Full 64^3/96^3/128^3 aud
 python src/topology_ptc/anapole_radial_bragg.py
 python src/topology_ptc/anapole_radial_bragg_convergence.py   # Full 64^3/96^3/128^3 audit; use --levels 64 for fast check
 python src/topology_ptc/anapole_nonlinear_saturation.py
+.venv\Scripts\python.exe src/topology_ptc/toroidal_ab_transducer.py
 
 # Track 2: Quantum Sensing, Superconducting Junctions & Gravity/QET
 python src/quantum_sensing/qet_storage_sim.py
@@ -178,9 +189,10 @@ python src/topology_ptc/anapole_grid_convergence.py --levels 64
 python src/topology_ptc/anapole_radial_bragg.py --n-cells 64 --n-steps 60
 python src/topology_ptc/anapole_radial_bragg_convergence.py --levels 64
 python src/topology_ptc/anapole_nonlinear_saturation.py --n-cells 32 --n-steps 100 --no-parallel
+.venv\Scripts\python.exe src/topology_ptc/toroidal_ab_transducer.py --n-cells 32 --skip-convergence --no-parallel
 ```
 
-### 4. Run the full 14-module verification suite (PowerShell)
+### 4. Run the full 15-module verification suite (PowerShell)
 
 ```powershell
 $scripts = @(
@@ -194,6 +206,7 @@ $scripts = @(
     @('src/topology_ptc/anapole_radial_bragg.py'),
     @('src/topology_ptc/anapole_radial_bragg_convergence.py', '--levels', '64'),
     @('src/topology_ptc/anapole_nonlinear_saturation.py'),
+    @('src/topology_ptc/toroidal_ab_transducer.py'),
     @('src/quantum_sensing/qet_storage_sim.py'),
     @('src/quantum_sensing/josephson_quadrupole.py'),
     @('src/quantum_sensing/gw_layered_mirror.py'),
@@ -204,7 +217,7 @@ foreach ($cmd in $scripts) {
     & '.\.venv\Scripts\python.exe' @cmd
     if ($LASTEXITCODE -ne 0) { throw "Verification FAILED in $($cmd[0]) (exit code $LASTEXITCODE)" }
 }
-Write-Host "`nAll 14 verification suites completed with exit code 0." -ForegroundColor Green
+Write-Host "`nAll 15 verification suites completed with exit code 0." -ForegroundColor Green
 ```
 
 

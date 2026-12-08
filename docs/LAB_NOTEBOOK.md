@@ -19,6 +19,7 @@
 | [Entry #10](#entry-10-super-light-line-toroidal-anapole-vortex-rings-and-3-level-grid-convergence-audit) | Super-light-line alternating $N$-vortex toroidal anapole rings in an open causal Drude–Lorentz PTC slab (`src/topology_ptc/anapole_vortex_ring_ptc.py`, `src/topology_ptc/anapole_grid_convergence.py`) | Locking $k_\phi = M/R_0 > k_{\mathrm{vac}} = 2.50\,L_0^{-1}$ suppresses axial leakage $10.4\times$ ($\Phi_z/U_0: 0.6338 \to 0.0610$) and halves $m_{\mathrm{crit}}$ ($0.31 \to 0.155$, $-50.0\%$ at $64^3$); 3-level ($64^3, 96^3, 128^3$) $\mathcal{O}(\Delta x^2)$ Richardson audit ($p_{\mathrm{obs}} \approx 2.0$) proves continuum $m_{\mathrm{crit}}^{\mathrm{trefoil}} = 0.3399$ vs. $m_{\mathrm{crit}}^{\mathrm{N12\_R200}} = 0.1705$ ($\Delta m_{\mathrm{crit}} = 0.1693$, **$-49.8\%$**) | 10/10 SymPy `0` (4 + 6); bit-for-bit equiv `0.0`; $\max\|\nabla_h\cdot\mathbf{B}\| = 3.6\times 10^{-14}$ ($64^3$) / $1.2\times 10^{-13}$ ($128^3$); $\max\|k_{\mathrm{eff}}-5\| = 2.1\times 10^{-6}$ |
 | [Entry #11](#entry-11-concentric-radial-bragg-anapole-cavity-and-3-level-continuum-convergence) | Symmetry-preserving concentric radial Bragg cavity around `N12_R200` (`src/topology_ptc/anapole_radial_bragg.py`, `src/topology_ptc/anapole_radial_bragg_convergence.py`) | Azimuthally invariant ($\partial_\phi\varepsilon = 0$) radial DBR `d55_G065` ($\delta_{\mathrm{DBR}}=0.55, G_r=6.5\,L_0^{-1}$) cuts lossless lateral leakage by $-22.3\%$ ($64^3$) / **$-19.2\%$ continuum**, yielding $64^3 \to 96^3 \to 128^3$ Richardson $\Delta m_{\mathrm{crit}}(\Delta x\to 0) = +0.0102$ ($m_{\mathrm{crit}}: 0.1707 \to 0.1605$, **$52.8\%$ cumulative reduction** below continuum trefoil `0.3399`) | 11/11 SymPy `0` (3 + 8); bit-for-bit parity `0.00e+00`; PEC $\|\Delta U_{\mathrm{tot}}/U_0\| < 10^{-12}$; $\max\|\nabla_h\cdot\mathbf{B}\| = 1.2\times 10^{-14}$, $\max\|\nabla_h^*\cdot\mathbf{D}\| = 2.5\times 10^{-14}$ ($128^3$) |
 | [Entry #12](#entry-12-causal-nonlinear-saturation-and-helical-self-organization-of-the-super-light-line-anapole) | Causal nonlinear saturation & helical self-organization of `N12_R200` over $T = 50.0\,L_0/c$ (`src/topology_ptc/anapole_nonlinear_saturation.py`) | Model A pump depletion achieves **$37\times$ amplitude clamping** with `dbr_modA_m24` locking into a **$98.62\%$** $M=6$ mode-locked steady state ($\Gamma_{\mathrm{late}}=+0.0114$); Model B Kerr/Duffing polariton detuning drives **Taylor–Beltrami relaxation to $\mathcal{B}_{\mathrm{align}} = 0.809$** | 4/4 SymPy `0`; small-signal parity `0.00e+00`; $90^\circ$ isotropy $<10^{-14}$; exact discrete Poynting balance **$6.32\times 10^{-16}$**; $\max\|\nabla_h\cdot\mathbf{B}\| = 2.4\times 10^{-14}$ |
+| [Entry #13](#entry-13-driven-toroidal-flux-anapole-quantum-aharonov-bohm-transducer) | Driven axisymmetric toroidal flux anapole (`T00`) quantum AB & Josephson transducer (`src/topology_ptc/toroidal_ab_transducer.py`) | Pumping `T00` + radial DBR + Model A concentrates `79.2%` (`91.2%` linear) of poloidal holonomy on its exact $B(0,0,z,t)=0$ axis ($|\mathbf{B}(0)|_{\max}=5.72\times 10^{-16}$), achieving `99.99%` AB fringe swing (`99.90%` Rich. continuum), `AB/L(R=0)=2.22e+15` (`90.5` continuum at $R\le 0.2\,L_0$; `53.4` at $R\le 0.4\,L_0$), and `r=0.9999` Track 2 Josephson quadrupole modulation | 7/7 SymPy `0`; disk quad `5.55e-16`; Stokes $\le 3.3\times 10^{-16}$; Poynting $\le 7.3\times 10^{-16}$; MassErr $\le 2.2\times 10^{-15}$; $\max\|\nabla_h\cdot\mathbf{B}\| \le 2.92\times 10^{-15}$ |
 
 ---
 
@@ -588,6 +589,65 @@ All 4 SymPy proofs reduce to exact `0`, small-signal reduction ($E_{\mathrm{sat}
 
 - **Model A $37\times$ Amplitude Clamping & `dbr_modA_m24` $98.62\%$ Mode-Locked Steady State**: Causal pump depletion smoothly arrests parametric runaway across $m \in \{0.24, 0.30, 0.38\}$—clamping final electromagnetic energy by **$37\times$** below linear growth at $m = 0.38$ ($\Gamma_{\mathrm{late}}: +0.062 \to +0.022$) with exact **$6.32\times 10^{-16}$** Poynting power balance and linear $U_{\mathrm{late}}/U_0$ plateau scaling vs. $m$. Pairing Model A with the Stage 1B concentric radial DBR (`dbr_modA_m24`, $m = 0.24$) locks the 12-vortex anapole into a **$98.62\%$ azimuthal $M = 6$ mode-locked steady state** ($\Gamma_{\mathrm{late}} = +0.0114$) over the full $T = 50.0\,L_0/c$ window.
 - **Model B Kerr/Duffing Taylor–Beltrami Relaxation ($\mathcal{B}_{\mathrm{align}} = 0.809$)**: Hardening Kerr/Duffing detuning clamps late growth sharply at high pump ($\Gamma_{\mathrm{late}}: +0.062 \to +0.015$ at $m = 0.38$) while driving nonlinear core reorganization. Whereas linear and Model A cores stay near $\mathcal{B}_{\mathrm{align}} \approx 0.45\text{–}0.64$, Model B undergoes pronounced **Woltjer–Taylor helical self-organization**, lifting core force-free alignment from $\mathcal{B}_{\mathrm{align}}(0) \approx 0.46$ to **$\mathcal{B}_{\mathrm{align}} = 0.809$** while preserving coherent relative helicity $\hat{\mathcal{H}}(t) \approx 0.31\text{–}0.33$.
+
+---
+
+## Entry 13: Driven Toroidal Flux Anapole Quantum Aharonov-Bohm Transducer
+
+**Module**: `src/topology_ptc/toroidal_ab_transducer.py` · **Figure**: `figures/toroidal_ab_transducer.png` · **Status**: **PASS**
+
+### (a) Hypothesis & Physical Mechanism
+The super-light-line alternating 12-vortex anapole (`N12_R200`, $M = 6$) developed in Entries #10-#12 suppresses open-slab radiative leakage and locks into a high-purity steady state under radial DBR + Model A pump depletion, but its $\cos(6\phi)$ azimuthal symmetry cancels its central-axis vector potential identically ($\Phi_{\mathrm{axis}} \equiv 0$). Replacing `N12_R200` with a pure axisymmetric ($M = 0$) **toroidal flux anapole (`T00`)** encloses strictly non-zero toroidal magnetic flux ($\mathbf{B}_0 = B_\phi\hat{\mathbf{e}}_\phi$, $\Phi_{\mathrm{tor}} = 1$) while preserving exact magnetic nulling $\mathbf{B}(0,0,z,t) = \mathbf{0}$ along the central $z$-axis ($R = 0$) for all time. Pumping `T00` inside the causal Drude-Lorentz PTC slab (`Omega_mod = 3.00`, $\omega_{\mathrm{knot}} = 1.50$, $\varepsilon_{\mathrm{DL}} = 3.000$) bridges Track 1 (`topology_ptc`) directly to Track 2 (`quantum_sensing` / Entry #2): the amplified curl-free central-hole vector potential drives both a dynamic Aharonov-Bohm (AB) charged-particle interferometer and an opposing superconducting Josephson quadrupole sensor with machine-zero on-axis Lorentz noise.
+
+### (b) Governing Equations & Axisymmetric Toroidal-Flux Construction
+- **Units & Conventions**: Natural Heaviside-Lorentz units ($c = \varepsilon_0 = \mu_0 = 1$, $L_0 = 1$); radiation gauge ($\Phi = 0$, $\partial_t\mathbf{A} = -\mathbf{E}$, $\mathbf{B} = \nabla\times\mathbf{A}$); 3D staggered Yee-ADE Drude-Lorentz PTC slab ($L = 12.8\,L_0$, $S = 0.40$, $T = 20.0\,L_0/c$, $\gamma/\omega_0 = 0.02$, 2nd-order Mur ABCs), reusing the Entry #11-#12 radial DBR (`d55_G050`: $\delta_{\mathrm{DBR}} = 0.55, G_r = 5.0\,L_0^{-1}$) and Model A pump-depletion kernels read-only.
+- **Smooth Finite-Core Toroidal Flux Potential** ($R_0 = 2.00\,L_0$, core radius $a_{\mathrm{core}}$ calibrated via `brentq` to $k_{\mathrm{eff}} = \omega_{\mathrm{knot}}\sqrt{\varepsilon_{\mathrm{DL}}} = 2.59808\,L_0^{-1}$):
+  $$\mathbf{A}_{\mathrm{tor}}(\mathbf{r}) = \left[1 - \exp\!\left(-\frac{(R - R_0)^2 + z^2}{2 a_{\mathrm{core}}^2}\right)\right]\mathbf{A}_{\mathrm{fil}}(R, z; R_0),$$
+  evaluated with exact small-$R$ Taylor continuation ($A_z(0,z) = \frac{R_0^2}{2(R_0^2+z^2)^{3/2}}$, $\int_{-\infty}^{\infty} A_z(0,z)\,dz = 1$, $\nabla\cdot\mathbf{A} = 0$, $B_\phi(R,z) = \mathcal{O}(R)$). Under dynamic oscillation, axial inductive electric field $E_z(0,0,z,t) = -\partial_t A_z(0,0,z,t)$ generates a physical displacement-current magnetic field $B_\phi(R,z,t) = \frac{1}{2}\varepsilon(z)\partial_t E_z(0,0,z,t)\,R + \mathcal{O}(R^3)$ at finite beam aperture $R > 0$.
+- **Dual Quantum Phase Readout & Staircasing-Free Finite-Aperture Sampling**:
+  1. **Dynamic AB Interferometer**: Phase $\Delta\varphi_{\mathrm{AB}}(t) = g_{\mathrm{AB}}\Phi_{\mathrm{AB}}(t)$ ($g_{\mathrm{AB}} = 10.0$), quadrature fringe $I_Q(t) = \frac{1}{2}[1 + \sin\Delta\varphi_{\mathrm{AB}}(t)]$, and finite-beam-aperture SNR $\Delta\varphi_{\mathrm{AB,rms}} / \|\mathbf{B}\|_{\mathrm{rms}}$ evaluated at $R = 0$, $R \le 0.20\,L_0$, and $R \le 0.40\,L_0$ ($|z| \le z_{\mathrm{vac}} = 3.4\,L_0$). Finite-aperture $\|\mathbf{B}\|_{\mathrm{rms}}$ uses bilinear interpolation onto 2-point radial Gauss-Legendre $\times$ 16-angle disk quadrature nodes (exact $R_{\mathrm{rms}} = R_{\mathrm{ap}}/\sqrt{2}$ on linear $B_\phi \propto R$ fields with zero cell-mask staircasing).
+  2. **Track 2 Josephson Quadrupole (Entry #2, arXiv:2307.00503v2)**: Opposing nonlinear two-level Cooper-pair density-phase ODEs integrated via DOP853 (`rtol=1e-10, atol=1e-12`, $\beta_V = 25.0$, $\alpha_J = 11.0$) driven by $\Phi_A(t) = \alpha_J\Phi_{\mathrm{axis}}(t)$ and verified against the exact Eq. (24) carrier envelope $2|\cos\Phi_A(t)|$.
+
+### (c) Symbolic & Numerical Verification Residuals
+All 7 SymPy identities reduce to exact `0`, continuum disk-aperture quadrature matches synthetic linear $B_\phi = R$ to $5.55\times 10^{-16}$, discrete Yee Stokes/Faraday and Poynting balances hold to $\le 7.3\times 10^{-16}$, Cooper-pair mass conservation holds to $\le 2.2\times 10^{-15}$, and central-axis magnetic nulling holds to $|\mathbf{B}(0)|_{\max} = 5.72\times 10^{-16}$ ($64^3$) and $2.35\times 10^{-15}$ ($96^3$).
+
+<details>
+<summary>Raw Verification Output</summary>
+
+- **SymPy (7/7 exact `0` residuals)**:
+  `axis_divA_zero_unit_holonomy_and_B_O_R`, `core_regularization_smooth_gaussian_Bphi_unit_flux`, `dl_operating_point_omega_1p5_eps_3`, `discrete_yee_stokes_and_faraday_ab_law`, `dynamic_ab_schrodinger_gauge_and_emf_phase`, `two_arm_ab_interferometer_visibility_law`, `josephson_quadrupole_eq24_carrier_envelope`.
+- **5-Case $64^3 \times 250$ & $64^3 \to 96^3$ Conservation Bounds (ALL CHECKS PASSED)**:
+  - Continuum disk quadrature linear-field exactness: $\max\text{err} = 5.55\times 10^{-16}$.
+  - Discrete Stokes residual $\max|\oint \mathbf{A}\cdot d\mathbf{l} - \iint \mathbf{B}\cdot d\mathbf{S}|_{\mathrm{rel}} \le 3.3\times 10^{-16}$.
+  - Exact discrete interior Poynting balance $\le 7.3\times 10^{-16}$.
+  - Josephson quadrupole Cooper-pair mass conservation $\max|\rho_1 + \rho_2 - 1| \le 2.2\times 10^{-15}$.
+  - Discrete magnetic divergence: $\max|\nabla_h\cdot\mathbf{B}| = 1.74\times 10^{-15}$ ($64^3$) / $2.92\times 10^{-15}$ ($96^3$).
+  - On-axis magnetic null (`T00_dbr_m35`): $|\mathbf{B}(0)|_{\max} = 5.72\times 10^{-16}$ ($64^3$) / $2.35\times 10^{-15}$ ($96^3$).
+
+</details>
+
+### (d) Key Quantitative Findings
+
+#### 1. Five-Case $64^3 \times 250$ Transducer & Dual Quantum Readout Benchmark ($T = 20.0\,L_0/c$)
+
+| Case | $U(T)/U_0$ | Axis Share $\Phi_{\mathrm{axis}}/\Phi_{\mathrm{AB}}$ | $k_{\mathrm{vac}}\ell_{\mathrm{AB,hole}}$ | AB Swing $\Delta I_Q$ | JQ Mod. | Eq. (24) $r$ | AB/L ($R=0$) | AB/L ($R\le 0.2$) | AB/L ($R\le 0.4$) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `T00_stat` ($m=0.00$) | 0.230 | 51.0% | $0.94\times$ | 0.9238 | 0.9998 | 0.9999 | $1.44\times 10^{15}$ | $7.76\times 10^{1}$ | $5.05\times 10^{1}$ |
+| `T00_lin_m35` ($m=0.35$) | 2.202 | **91.2%** | $0.66\times$ | 0.9996 | 1.0022 | 0.9995 | $1.89\times 10^{15}$ | $7.08\times 10^{1}$ | $4.18\times 10^{1}$ |
+| `T00_modA_m35` ($m=0.35$) | 0.650 | 74.3% | $0.68\times$ | 0.9856 | 0.9997 | 0.9999 | $1.73\times 10^{15}$ | $7.01\times 10^{1}$ | $4.41\times 10^{1}$ |
+| **`T00_dbr_m35`** ($m=0.35$) | 0.610 | **79.2%** | $0.63\times$ | **0.9999** | **1.0018** | **0.9999** | **$2.22\times 10^{15}$** | **$8.90\times 10^{1}$** | **$5.25\times 10^{1}$** |
+| `N12_dbr_m24` ($M=6$) | 1.038 | 0.0% | $0.37\times$ | 0.3535 | 0.0120 | $-0.0881$ | $2.94\times 10^{7}$ | $7.41\times 10^{1}$ | $5.34\times 10^{1}$ |
+
+#### 2. Two-Level ($64^3 \to 96^3$) Continuum Convergence Audit (`T00_dbr_m35`, Fixed $T = 20.0\,L_0/c, S = 0.40$)
+
+| Grid | $\Delta x/L_0$ | Steps | AB Swing $\Delta I_Q$ | JQ Mod. | AB/L ($R\le 0.2$) | AB/L ($R\le 0.4$) | $\|\mathbf{B}(0)\|_{\max}$ | $\max\|\nabla_h\cdot\mathbf{B}\|$ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **$64^3$** | 0.2000 | 250 | 0.9999 | 1.0018 | $8.90\times 10^{1}$ | $5.25\times 10^{1}$ | $5.72\times 10^{-16}$ | $1.74\times 10^{-15}$ |
+| **$96^3$** | 0.1333 | 375 | 0.9994 | 1.0003 | $8.98\times 10^{1}$ | $5.30\times 10^{1}$ | $2.35\times 10^{-15}$ | $2.92\times 10^{-15}$ |
+| **Richardson $\mathcal{O}(\Delta x^2)$** | **0** | $\infty$ | **0.9990** | **0.9991** | **90.5** | **53.4** | **0** | **0** |
+
+- **Symmetry-Protected Axis Concentration vs. `N12_R200`**: While `N12_dbr_m24` ($M=6$) delivers `0.0%` axis holonomy and negligible Josephson modulation (`0.0120`), pumping the pure `T00` toroidal flux anapole concentrates **`79.2%`** (`T00_dbr_m35`) to **`91.2%`** (`T00_lin_m35`) of total poloidal holonomy along the exact $\mathbf{B}=0$ axis, lifting AB interferometer fringe swing to **`99.99%`** (`99.90%` Richardson continuum) and driving full-contrast Track 2 Josephson quadrupole envelope modulation (`1.0018`, `0.9991` continuum, Eq. (24) correlation **`r = 0.9999`**).
+- **Continuum-Converged Finite-Aperture Scaling**: On the exact $R = 0$ symmetry axis, `T00_dbr_m35` achieves $\mathrm{AB/Lorentz} = 2.22\times 10^{15}$ ($7.5\times 10^7\times$ above `N12_dbr_m24`). Across realistic finite beam apertures, Maxwell's displacement current from oscillating $E_z(0,0,z,t)$ establishes tightly converged continuum SNR ceilings of **$\mathrm{AB/Lorentz} = 90.5$** ($R \le 0.20\,L_0$) and **$53.4$** ($R \le 0.40\,L_0$), varying by less than $1\%$ between $64^3$ and $96^3$ and confirming that dynamic AB phase readout remains strongly dominant over classical magnetic deflection for finite-width matter-wave beams.
 
 
 
