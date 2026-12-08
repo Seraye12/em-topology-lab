@@ -1,6 +1,6 @@
 # Computational Physics Lab Notebook — `em-topology-lab`
 
-**Environment**: `.venv\Scripts\python.exe` (NumPy, SciPy, SymPy, mpmath, Matplotlib `Agg`)  
+**Environment**: `.venv\Scripts\python.exe` (NumPy, SciPy, SymPy, mpmath, Matplotlib `Agg`, plus optional `PyOpenCL` FP64 GPU acceleration)  
 **Verification Standard**: Every analytical identity is symbolically verified in SymPy (exact `0` residual) and cross-checked numerically with explicit programmatic conservation suites per `.clinerules`.
 
 ## Notebook Index & Key Quantitative Findings
@@ -20,6 +20,7 @@
 | [Entry #11](#entry-11-concentric-radial-bragg-anapole-cavity-and-3-level-continuum-convergence) | Symmetry-preserving concentric radial Bragg cavity around `N12_R200` (`src/topology_ptc/anapole_radial_bragg.py`, `src/topology_ptc/anapole_radial_bragg_convergence.py`) | Azimuthally invariant ($\partial_\phi\varepsilon = 0$) radial DBR `d55_G065` ($\delta_{\mathrm{DBR}}=0.55, G_r=6.5\,L_0^{-1}$) cuts lossless lateral leakage by $-22.3\%$ ($64^3$) / **$-19.2\%$ continuum**, yielding $64^3 \to 96^3 \to 128^3$ Richardson $\Delta m_{\mathrm{crit}}(\Delta x\to 0) = +0.0102$ ($m_{\mathrm{crit}}: 0.1707 \to 0.1605$, **$52.8\%$ cumulative reduction** below continuum trefoil `0.3399`) | 11/11 SymPy `0` (3 + 8); bit-for-bit parity `0.00e+00`; PEC $\|\Delta U_{\mathrm{tot}}/U_0\| < 10^{-12}$; $\max\|\nabla_h\cdot\mathbf{B}\| = 1.2\times 10^{-14}$, $\max\|\nabla_h^*\cdot\mathbf{D}\| = 2.5\times 10^{-14}$ ($128^3$) |
 | [Entry #12](#entry-12-causal-nonlinear-saturation-and-helical-self-organization-of-the-super-light-line-anapole) | Causal nonlinear saturation & helical self-organization of `N12_R200` over $T = 50.0\,L_0/c$ (`src/topology_ptc/anapole_nonlinear_saturation.py`) | Model A pump depletion achieves **$37\times$ amplitude clamping** with `dbr_modA_m24` locking into a **$98.62\%$** $M=6$ mode-locked steady state ($\Gamma_{\mathrm{late}}=+0.0114$); Model B Kerr/Duffing polariton detuning drives **Taylor–Beltrami relaxation to $\mathcal{B}_{\mathrm{align}} = 0.809$** | 4/4 SymPy `0`; small-signal parity `0.00e+00`; $90^\circ$ isotropy $<10^{-14}$; exact discrete Poynting balance **$6.32\times 10^{-16}$**; $\max\|\nabla_h\cdot\mathbf{B}\| = 2.4\times 10^{-14}$ |
 | [Entry #13](#entry-13-driven-toroidal-flux-anapole-quantum-aharonov-bohm-transducer) | Driven axisymmetric toroidal flux anapole (`T00`) quantum AB & Josephson transducer (`src/topology_ptc/toroidal_ab_transducer.py`) | Pumping `T00` + radial DBR + Model A concentrates `79.2%` (`91.2%` linear) of poloidal holonomy on its exact $B(0,0,z,t)=0$ axis ($|\mathbf{B}(0)|_{\max}=5.72\times 10^{-16}$), achieving `99.99%` AB fringe swing (`99.90%` Rich. continuum), `AB/L(R=0)=2.22e+15` (`90.5` continuum at $R\le 0.2\,L_0$; `53.4` at $R\le 0.4\,L_0$), and `r=0.9999` Track 2 Josephson quadrupole modulation | 7/7 SymPy `0`; disk quad `5.55e-16`; Stokes $\le 3.3\times 10^{-16}$; Poynting $\le 7.3\times 10^{-16}$; MassErr $\le 2.2\times 10^{-15}$; $\max\|\nabla_h\cdot\mathbf{B}\| \le 2.92\times 10^{-15}$ |
+| [Entry #14](#entry-14-si-unit-3d-microwave-varactor-loaded-toroidal-anapole-cavity-on-gpu) | SI-unit 3D microwave varactor-loaded toroidal anapole cavity on OpenCL FP64 GPU (`src/topology_ptc/microwave_gpu_fdtd.py`, `src/topology_ptc/microwave_toroidal_cavity.py`) | Benchtop copper toroid + 8 GaAs varactors ($R_s=1.2\,\Omega$) + 2-ring Alumina DBR ($129^3 \times 3000$, $\Delta x = 1.0\ \mathrm{mm}$, $T = 5.00\ \mathrm{ns}$): exact `-320.0 dB` on-axis bore null (`-38.5 dB` worst-case under $\pm 2\%\ C_0, \pm 5\%\ R_s$ MC); $2f_0$ pumping achieves `+37.18 dB` $\|S_{21}\|$ boost & `284x` bore holonomy (`dbr_m35`) and `3.85x` nonlinear clamping + $2.635 \to 2.708\ \mathrm{GHz}$ blue-shift (`closed_m38_sat`) | 8/8 SymPy `0` (5 engine + 3 hardware); GPU/CPU FP64 parity $\le 3.54\times 10^{-15}$; PEC $\|\Delta U_{\mathrm{tot}}/U_0\| = 3.53\times 10^{-16}$; CPML `-90.83 dB`; cavity `divH` $\le 3.27\times 10^{-14}$ |
 
 ---
 
@@ -648,6 +649,83 @@ All 7 SymPy identities reduce to exact `0`, continuum disk-aperture quadrature m
 
 - **Symmetry-Protected Axis Concentration vs. `N12_R200`**: While `N12_dbr_m24` ($M=6$) delivers `0.0%` axis holonomy and negligible Josephson modulation (`0.0120`), pumping the pure `T00` toroidal flux anapole concentrates **`79.2%`** (`T00_dbr_m35`) to **`91.2%`** (`T00_lin_m35`) of total poloidal holonomy along the exact $\mathbf{B}=0$ axis, lifting AB interferometer fringe swing to **`99.99%`** (`99.90%` Richardson continuum) and driving full-contrast Track 2 Josephson quadrupole envelope modulation (`1.0018`, `0.9991` continuum, Eq. (24) correlation **`r = 0.9999`**).
 - **Continuum-Converged Finite-Aperture Scaling**: On the exact $R = 0$ symmetry axis, `T00_dbr_m35` achieves $\mathrm{AB/Lorentz} = 2.22\times 10^{15}$ ($7.5\times 10^7\times$ above `N12_dbr_m24`). Across realistic finite beam apertures, Maxwell's displacement current from oscillating $E_z(0,0,z,t)$ establishes tightly converged continuum SNR ceilings of **$\mathrm{AB/Lorentz} = 90.5$** ($R \le 0.20\,L_0$) and **$53.4$** ($R \le 0.40\,L_0$), varying by less than $1\%$ between $64^3$ and $96^3$ and confirming that dynamic AB phase readout remains strongly dominant over classical magnetic deflection for finite-width matter-wave beams.
+
+---
+
+## Entry 14: SI-Unit 3D Microwave Varactor-Loaded Toroidal Anapole Cavity on GPU
+
+**Modules**: `src/topology_ptc/microwave_gpu_fdtd.py`, `src/topology_ptc/microwave_toroidal_cavity.py` · **Figure**: `figures/microwave_toroidal_cavity.png` · **Status**: **PASS**
+
+### (a) Hypothesis & Physical Mechanism
+Entries #9–#13 established the toroidal flux anapole (`T00`) and concentric radial Bragg cavity in dimensionless natural units using idealized continuum Drude–Lorentz dispersion. To test whether symmetry-protected central-bore magnetic nulling and parametric dynamic Aharonov–Bohm holonomy survive realistic laboratory hardware constraints, we build a full **FP64 CODATA SI-unit 3D Yee FDTD GPU engine** (`src/topology_ptc/microwave_gpu_fdtd.py`) and simulate a benchtop-scale GHz **varactor-loaded copper toroidal anapole cavity** (`src/topology_ptc/microwave_toroidal_cavity.py`). Annular copper plates ($\sigma = 5.8\times 10^7\ \mathrm{S/m}$, inner bore $r_{\mathrm{in}} = 6\ \mathrm{mm}$, outer radius $r_{\mathrm{out}} = 13\ \mathrm{mm}$, height $8\ \mathrm{mm}$) are bridged around the inner bore rim by 8 symmetric vertical copper posts loaded with discrete lumped GaAs hyperabrupt varactors ($C_0 = 0.25\ \mathrm{pF}$, $R_s = 1.2\,\Omega$, $L_p = 0.45\ \mathrm{nH}$, $V_{\mathrm{sat}} = 1.5\ \mathrm{V}$). Comparing three outer confinement topologies—an unshielded `open` rim, a 2-ring Alumina ceramic radial Bragg mirror (`dbr`, $\varepsilon_r = 9.8$, $\tan\delta = 10^{-4}$), and a machined `closed` copper outer wall—under symmetric $50\,\Omega$ Wilkinson SMA probe feeds (plus an asymmetric single-port control `closed_asym`) quantifies VNA scattering ($|S_{21}|, |S_{11}|, Q_L$), central-bore magnetic isolation, $2f_0$ parametric amplification, nonlinear varactor clamping, ESR loss sensitivity, and manufacturing tolerance stability.
+
+### (b) Governing Equations & SI Hardware Formulation
+- **Units & Discretization**: Exact CODATA SI units ($\mathrm{m, s, Hz, \Omega, F, H, V/m, A/m, Wb}$); odd cubic Yee grid $129^3$ with $\Delta x = 1.0\ \mathrm{mm}$ ($129\ \mathrm{mm}$ box) and Courant number $S = 0.50$ ($\Delta t = 1.6678\ \mathrm{ps}$, $3000$ steps $\Rightarrow T = 5.00\ \mathrm{ns}$) so $R = 0$ lies on an exact discrete $C_{4v}$ symmetry axis; 10-cell Convolutional Perfectly Matched Layers (CPML; Roden & Gedney 2000) with compact boundary-slab auxiliary storage.
+- **Materials & Lumped Nonlinear Varactors**: Dielectrics and $50\,\Omega$ Thevenin ports use semi-implicit trapezoidal updates with exact discrete Ohmic/Kurokawa power-wave balance ($a = (V_p + R_p I_p)/(2\sqrt{R_p})$, $b = (V_p - R_p I_p)/(2\sqrt{R_p})$, $a^2 - b^2 = V_p I_p$); high-conductivity copper ($\sigma\Delta t/\varepsilon \gg 10$) uses ringing-free exponential time differencing (ETD). Each of the $N = 8$ inner-rim varactors obeys the leapfrog-symplectic series-RLC edge update with synchronous $2f_0$ capacitance modulation $C(t)$ and cubic capacitive stiffening ($\beta_{\mathrm{var}}, V_{\mathrm{sat}}$):
+  $$L_p\frac{I^{n+1/2} - I^{n-1/2}}{\Delta t} + R_s\frac{I^{n+1/2} + I^{n-1/2}}{2} + \frac{q^n}{C(t_n)}\!\left(1 + \beta_{\mathrm{var}}\frac{(q^n)^2}{Q_{\mathrm{sat}}^2}\right) = E_z^n\Delta x, \qquad q^{n+1} = q^n + \Delta t\,I^{n+1/2}.$$
+- **Toroidal Inductance, Parallel-$N$ $Q$ Scaling & Bore Holonomy**:
+  $$L_{\mathrm{tor}} = \frac{\mu_0 H}{2\pi}\ln\!\left(\frac{R_{\mathrm{out}}}{R_{\mathrm{in}}}\right), \qquad Z_{\mathrm{par}} = \frac{Z_1}{N} \implies Q_{\mathrm{var}} = \frac{N\omega_0 L_{\mathrm{tot}}}{R_s}, \qquad \Phi_{\mathrm{bore}}(t) = -\int_0^t V_{\mathrm{bore}}(\tau)\,d\tau.$$
+  Quarter-wave Alumina Bragg ring thickness satisfies $k_d d_{\mathrm{qw}} = \pi/2$ ($d_{\mathrm{qw}} = \lambda_d/4$, rings at $16\text{–}21\ \mathrm{mm}$ and $31\text{–}36\ \mathrm{mm}$), while $C_{4v}$ symmetric currents guarantee exact cancellation $\mathbf{B}(0,0,z,t) = \mathbf{0}$ on the central axis.
+
+### (c) Symbolic & Numerical Verification Residuals
+All 8 SymPy proofs (5 engine laws in `microwave_gpu_fdtd.py` + 3 hardware identities in `microwave_toroidal_cavity.py`) reduce to exact `0`. On an **AMD RX 6700 XT (`gfx1031`, 12.87 GB VRAM, OpenCL FP64)**, the GPU engine matches the CPU NumPy FP64 reference to $\le 3.54\times 10^{-15}$ with all features active simultaneously, conserves total electromagnetic + lumped-LC energy in a closed PEC cavity to $3.53\times 10^{-16}$, achieves `-90.83 dB` broadband CPML reflection, and sustains `1363.0 Mcells/s` (`196.3 GB/s`) at $192^3$ FP64. Every $129^3 \times 3000$ cavity simulation preserves discrete $\nabla_h\cdot\mathbf{H} = 0$ to $\le 3.27\times 10^{-14}$ (`4.62 s/run`, `88.8 s` total for the full multi-stage hardware campaign).
+
+<details>
+<summary>Raw Verification Output</summary>
+
+- **SymPy Engine Proofs — `microwave_gpu_fdtd.verify_symbolic_microwave_fdtd()` (5/5 exact `0`)**:
+  `si_yee_3d_cfl_bound`, `discrete_conductive_ohmic_energy_balance`, `resistive_port_kurokawa_power_wave_balance`, `lumped_rlc_varactor_symplectic_and_lossy_balance`, `cpml_recursive_convolution_exact_integral`.
+- **SymPy Hardware Proofs — `microwave_toroidal_cavity.verify_symbolic_microwave_hardware()` (8/8 exact `0`, 5 engine + 3 hardware)**:
+  `toroidal_cavity_inductance_formula`, `parallel_n_varactor_impedance_and_q_scaling`, `quarter_wave_bragg_and_c4v_axis_null`.
+- **Engine Audit (`microwave_gpu_fdtd.py` on AMD RX 6700 XT / `gfx1031`, 12.87 GB VRAM, FP64 — ALL CHECKS PASSED)**:
+  - $32^3 \times 120$ GPU-vs-CPU FP64 parity (CPML + Rogers RO4350B + copper + 4 varactors + 2 ports): `E_err = 2.14e-16`, `H_err = 3.17e-15`, `portV_err = 2.65e-16`, `varI_err = 3.54e-15`, interior `divH = 4.38e-15`.
+  - $24^3 \times 180$ closed PEC lossless conservation (EM + PTFE + 4 lumped LC varactors): `max|dU_tot/U0| = 3.53e-16`, `var_share = 0.0043`, `divH = 3.05e-15`.
+  - 10-cell CPML broadband (2–10 GHz) reflection: **`-90.83 dB`** (target `< -55 dB`).
+  - GPU FP64 throughput: `128^3 x 200` in **`0.339 s`** (**`1238.4 Mcells/s`**, **`178.3 GB/s`**); `192^3 x 200` in **`1.039 s`** (**`1363.0 Mcells/s`**, **`196.3 GB/s`**).
+- **Hardware Cavity Audit (`microwave_toroidal_cavity.py`, $129^3 \times 3000$, $\Delta x = 1.0\ \mathrm{mm}$, $T = 5.00\ \mathrm{ns}$, `4.62 s/run`, `88.8 s` total — ALL CHECKS PASSED)**:
+  - Interior magnetic divergence: `dbr` `divH = 2.04e-14`, `closed` `divH = 3.27e-14` (`< 1e-13`).
+  - Exact on-axis bore nulling under symmetric Wilkinson feed: `open`, `dbr`, and `closed` all achieve `Iso(R=0) = -320.0 dB` (`< -120 dB`).
+
+</details>
+
+### (d) Key Quantitative Findings
+
+#### 1. Passive VNA Scattering & Central-Bore Magnetic Isolation ($129^3 \times 3000$, $\Delta x = 1.0\ \mathrm{mm}$, $T = 5.00\ \mathrm{ns}$)
+
+| Topology | $f_0$ [GHz] | $Q_L$ | $\|S_{21}\|$ [dB] | $\|S_{11}\|$ [dB] | Iso($R=0$) | Iso($2\ \mathrm{mm}$) | Iso($4\ \mathrm{mm}$) | Interior `divH` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `open` | 4.282 | 184.6 | $-25.73$ | $-0.40$ | $-320.0\ \mathrm{dB}$ | $-1.0\ \mathrm{dB}$ | $+7.9\ \mathrm{dB}$ | — |
+| `dbr` | 4.172 | 49.4 | $-24.63$ | $-0.64$ | $-320.0\ \mathrm{dB}$ | $-2.4\ \mathrm{dB}$ | $+6.5\ \mathrm{dB}$ | `2.04e-14` |
+| `closed` | 2.635 | 171.7 | $-32.06$ | $-0.21$ | $-320.0\ \mathrm{dB}$ | $-5.4\ \mathrm{dB}$ | $+3.7\ \mathrm{dB}$ | `3.27e-14` |
+| `closed_asym` | 2.635 | 191.0 | $-37.69$ | $-0.10$ | $-3.0\ \mathrm{dB}$ | $-1.7\ \mathrm{dB}$ | $+3.8\ \mathrm{dB}$ | — |
+
+#### 2. Parametric Pumping & Nonlinear Varactor Saturation ($R_s = 1.2\,\Omega$, Pumped at $2f_0$)
+
+| Case | $f_0$ [GHz] | $\|S_{21}\|$ [dB] | Late / Early | $\Phi_{\mathrm{bore}}$ [pWb] | Key Regime / Effect |
+|---|---:|---:|---:|---:|---|
+| `closed_m00` | 2.635 | $-32.70$ | $0.881\times$ | 1.0555 | Passive closed-wall baseline |
+| `closed_m20` | 2.635 | $-16.42$ | $3.617\times$ | 13.3253 | Above-threshold parametric gain |
+| `closed_m30` | 2.635 | $-6.01$ | $7.333\times$ | 52.0910 | Strong parametric amplification |
+| `closed_m38_lin` | 2.635 | $+3.04$ | $12.962\times$ | 160.6192 | Unclamped linear parametric runaway |
+| **`closed_m38_sat`** ($\beta_{\mathrm{var}}=0.50$) | **2.708** | **$-6.34$** | **$3.655\times$** | **41.7470** | **$3.85\times$ holonomy clamping + $+73\ \mathrm{MHz}$ blue-shift** |
+| `dbr_m00` | 4.135 | $-24.31$ | $0.450\times$ | 0.1792 | Passive open 2-ring Alumina DBR |
+| **`dbr_m35`** | **4.172** | **$+12.87$** | **$29.494\times$** | **50.8547** | **$+37.18\ \mathrm{dB}$ $\|S_{21}\|$ boost & $284\times$ bore holonomy** |
+
+#### 3. Varactor ESR Sensitivity & Manufacturing Tolerance Monte Carlo
+- **Varactor Series Resistance $R_s$ Sweep (`closed`, $m_C = 0.30$)**: Parametric gain degrades gracefully across realistic GaAs varactor ESRs without quenching amplification:
+  - $R_s = 0.4\,\Omega \to 7.669\times$ ($\Phi_{\mathrm{bore}} = 56.94\ \mathrm{pWb}$)
+  - $R_s = 1.2\,\Omega \to 7.333\times$ ($\Phi_{\mathrm{bore}} = 52.09\ \mathrm{pWb}$)
+  - $R_s = 2.5\,\Omega \to 6.818\times$ ($\Phi_{\mathrm{bore}} = 45.09\ \mathrm{pWb}$)
+- **Manufacturing Tolerance Monte Carlo (4 seeds, $\pm 2\%\ C_0$, $\pm 5\%\ R_s$, `closed`, $m_C = 0.30$)**:
+  - Resonant frequency remains locked at **$f_0 = 2.635 \pm 0.0000\ \mathrm{GHz}$**, parametric gain stays tight at **`Late/Early = 7.361 +- 0.032x`**, and even worst-case random component imbalance preserves **`-38.5 dB`** central-axis ($R = 0$) magnetic isolation.
+- **Symmetry-Protected Null vs. Open-DBR Amplification**: Symmetric $50\,\Omega$ Wilkinson SMA excitation preserves exact `-320.0 dB` on-axis magnetic nulling across all three topologies, whereas single-port asymmetric feeding (`closed_asym`) collapses on-axis isolation to `-3.0 dB`. Under $2f_0$ pumping at realistic $R_s = 1.2\,\Omega$, the open 2-ring Alumina DBR (`dbr_m35`) achieves a **`+37.18 dB` $|S_{21}|$ transmission boost** (`-24.31 -> +12.87 dB`) and **`284x` bore AB holonomy amplification** (`0.1792 -> 50.8547 pWb`), while cubic capacitive stiffening (`closed_m38_sat`, $\beta_{\mathrm{var}} = 0.50$) clamps the linear `closed_m38_lin` holonomy by **`3.85x`** (`160.6192 -> 41.7470 pWb`) and shifts the resonant peak upward from `2.635` to `2.708 GHz`.
+
+### Physical & Computational Constraints
+To support follow-on extensions on higher-VRAM GPUs, conformal meshes, or benchtop RF hardware, we record four explicit constraints of this $129^3 \times 3000$ campaign:
+1. **Grid Staircasing & Skin Depth**: Uniform $\Delta x = 1.0\ \mathrm{mm}$ staircases the curved copper plates/outer wall and Alumina rings and models copper via bulk ETD conductivity rather than a sub-cell surface-impedance boundary condition (SIBC) resolving copper's $\sim 1.3\ \mu\mathrm{m}$ GHz skin depth; finer grids ($\Delta x \le 0.25\text{–}0.5\ \mathrm{mm}$, e.g. $257^3\text{–}513^3$ on higher-VRAM GPUs) or conformal/SIBC meshes will sharpen exact $Q_L$ and copper-loss estimates.
+2. **Time-Window FFT Resolution**: $3000$ time steps ($T = 5.00\ \mathrm{ns}$) yields a $\sim 200\ \mathrm{MHz}$ raw FFT bin width ($\sim 36\ \mathrm{MHz}$ zero-padded), so longer runs ($10\mathrm{k}\text{–}30\mathrm{k}$ steps, $20\text{–}50\ \mathrm{ns}$) are needed to resolve narrow high-$Q$ linewidths and long-time steady-state nonlinear saturation plateaus.
+3. **Feed Symmetry & Discrete-Post Proximity**: Asymmetric single-port excitation collapses central-bore isolation to `-3.0 dB` (requiring balanced Wilkinson or $180^\circ$/$0^\circ$ hybrid feeds in hardware), and the 8 discrete inner-rim varactor posts push `Iso(4 mm)` positive (`+3.7` to `+7.9 dB`), restricting the magnetically quiet bore to $R \le 1\text{–}2\ \mathrm{mm}$ unless a larger bore radius or higher post count ($N = 16\text{–}32$) is used.
+4. **Idealized Pump Distribution & Small Monte Carlo Sample**: All 8 varactors share a synchronized analytical $2f_0$ pump without modeling DC/RF bias-tee parasitics, transmission-line stubs, or pump phase jitter, and the tolerance sweep uses 4 seeds (`n_mc = 4`) rather than a full $100+$-seed manufacturing distribution.
 
 
 
